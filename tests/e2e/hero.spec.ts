@@ -21,6 +21,9 @@ test("the 3D object appears and survives a theme change", async ({ page }) => {
 
   await page.getByRole("button", { name: /Theme/ }).click();
   await page.getByRole("button", { name: /Theme: light/ }).click();
+  // Fiber drops the old canvas's graphics context half a second after a switch.
+  await page.waitForTimeout(1500);
+  await expect(hero(page)).toHaveAttribute("data-hero-stage", "ready", { timeout: 20_000 });
   await expect(hero(page).locator("canvas")).toHaveCount(1);
 });
 

@@ -52,6 +52,19 @@ const GAP = 1.55;
 const REST = { x: 0.24, y: -0.8 };
 const AMBIENT_SECONDS = 14;
 
+/**
+ * Reports a lost graphics context. The listener goes when the scene does,
+ * because Fiber drops the context itself soon after an unmount.
+ */
+function ContextWatch({ onFail }: { onFail: () => void }) {
+  const canvas = useThree((state) => state.gl.domElement);
+  useEffect(() => {
+    canvas.addEventListener("webglcontextlost", onFail);
+    return () => canvas.removeEventListener("webglcontextlost", onFail);
+  }, [canvas, onFail]);
+  return null;
+}
+
 /** A small studio of light panels for the metal to reflect; no image download. */
 function useStudio(palette: Palette) {
   const gl = useThree((state) => state.gl);
@@ -280,10 +293,10 @@ export default function Scene({ theme, screenshot, active, onReady, onFail }: Sc
       gl={{ antialias: true, alpha: true, powerPreference: "high-performance" }}
       onCreated={({ gl }) => {
         gl.toneMappingExposure = palette.exposure;
-        gl.domElement.addEventListener("webglcontextlost", onFail, { once: true });
       }}
       style={{ pointerEvents: "none" }}
     >
+      <ContextWatch onFail={onFail} />
       <ExplodedApp palette={palette} screenshot={screenshot} pointer={pointer} onReady={onReady} />
     </Canvas>
   );
