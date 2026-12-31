@@ -1,82 +1,107 @@
 import React, { ButtonHTMLAttributes, forwardRef } from "react";
+import Link from "next/link";
 import { cn } from "@/lib/utils";
 
+type Variant = "primary" | "secondary" | "outline" | "ghost" | "danger";
+type Size = "sm" | "md" | "lg";
+
+const variantStyles: Record<Variant, string> = {
+  primary: "bg-accent-fill text-white hover:bg-accent-fill-hover",
+  secondary: "bg-raised text-text hover:bg-outline",
+  outline: "border border-outline text-text hover:border-soft hover:bg-raised",
+  ghost: "text-soft hover:bg-raised hover:text-text",
+  danger: "border border-danger text-danger hover:bg-danger/10",
+};
+
+const sizeStyles: Record<Size, string> = {
+  sm: "h-9 px-3 text-sm gap-1.5",
+  md: "h-11 px-5 text-base gap-2",
+  lg: "h-13 px-7 text-lg gap-2.5",
+};
+
+export function buttonStyles(variant: Variant = "primary", size: Size = "md", className?: string) {
+  return cn(
+    "inline-flex select-none items-center justify-center rounded-input font-medium transition-colors duration-150",
+    "disabled:pointer-events-none disabled:opacity-50",
+    variantStyles[variant],
+    sizeStyles[size],
+    className,
+  );
+}
+
 export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: "primary" | "secondary" | "outline" | "ghost" | "danger";
-  size?: "sm" | "md" | "lg";
+  variant?: Variant;
+  size?: Size;
   isLoading?: boolean;
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
   (
-    {
-      className,
-      variant = "primary",
-      size = "md",
-      isLoading = false,
-      disabled,
-      children,
-      ...props
-    },
-    ref
-  ) => {
-    const baseStyles =
-      "inline-flex items-center justify-center font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none select-none rounded-lg focus-visible:ring-offset-slate-950";
+    { className, variant, size, isLoading = false, disabled, type = "button", children, ...props },
+    ref,
+  ) => (
+    <button
+      ref={ref}
+      type={type}
+      disabled={disabled || isLoading}
+      aria-disabled={disabled || isLoading}
+      aria-busy={isLoading || undefined}
+      className={buttonStyles(variant, size, className)}
+      {...props}
+    >
+      {isLoading && (
+        <span
+          aria-hidden="true"
+          className="size-4 animate-spin rounded-full border-2 border-current border-r-transparent"
+        />
+      )}
+      {children}
+    </button>
+  ),
+);
+Button.displayName = "Button";
 
-    const variantStyles = {
-      primary:
-        "bg-sky-500 text-slate-950 hover:bg-sky-400 focus-visible:ring-sky-400 shadow-sm shadow-sky-500/20 active:scale-[0.98]",
-      secondary:
-        "bg-slate-800 text-slate-100 hover:bg-slate-700 focus-visible:ring-slate-400 active:scale-[0.98]",
-      outline:
-        "border border-slate-700/80 bg-slate-900/60 text-slate-200 hover:bg-slate-800 hover:border-slate-600 focus-visible:ring-slate-400 backdrop-blur-sm active:scale-[0.98]",
-      ghost:
-        "text-slate-300 hover:bg-slate-800/60 hover:text-slate-100 focus-visible:ring-slate-400",
-      danger:
-        "bg-rose-600 text-white hover:bg-rose-500 focus-visible:ring-rose-400 shadow-sm shadow-rose-600/20 active:scale-[0.98]",
-    };
+interface ButtonLinkProps {
+  href: string;
+  variant?: Variant;
+  size?: Size;
+  className?: string;
+  children: React.ReactNode;
+}
 
-    const sizeStyles = {
-      sm: "h-8 px-3 text-xs gap-1.5",
-      md: "h-10 px-4 text-sm gap-2",
-      lg: "h-12 px-6 text-base gap-2.5",
-    };
-
+/** A link that looks like a button. Other sites open in a new tab and say so. */
+export function ButtonLink({ href, variant, size, className, children }: ButtonLinkProps) {
+  const styles = buttonStyles(variant, size, className);
+  if (href.startsWith("/")) {
     return (
-      <button
-        ref={ref}
-        disabled={disabled || isLoading}
-        aria-disabled={disabled || isLoading}
-        className={cn(baseStyles, variantStyles[variant], sizeStyles[size], className)}
-        {...props}
-      >
-        {isLoading && (
-          <svg
-            className="animate-spin -ml-1 mr-2 h-4 w-4 text-current"
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-          >
-            <circle
-              className="opacity-25"
-              cx="12"
-              cy="12"
-              r="10"
-              stroke="currentColor"
-              strokeWidth="4"
-            />
-            <path
-              className="opacity-75"
-              fill="currentColor"
-              d="M4 12a8 8 0 018-8v8H4z"
-            />
-          </svg>
-        )}
+      <Link href={href} className={styles}>
         {children}
-      </button>
+      </Link>
     );
   }
-);
+  if (href.startsWith("mailto:")) {
+    return (
+      <a href={href} className={styles}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <ExternalLink href={href} className={styles}>
+      {children}
+    </ExternalLink>
+  );
+}
 
-Button.displayName = "Button";
+export function ExternalLink({
+  href,
+  className,
+  children,
+}: Pick<ButtonLinkProps, "href" | "className" | "children">) {
+  return (
+    <a href={href} target="_blank" rel="noopener noreferrer" className={className}>
+      {children}
+      <span className="sr-only"> (opens in a new tab)</span>
+    </a>
+  );
+}
