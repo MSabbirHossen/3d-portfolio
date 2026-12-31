@@ -40,11 +40,17 @@ class SceneBoundary extends Component<{ onFail: () => void; children: ReactNode 
 
 export function HeroVisual({ screenshots }: { screenshots: { light: string; dark: string } }) {
   const theme = useResolvedTheme();
-  const [stage, setStage] = useState<Stage>("poster");
+  const [progress, setStage] = useState<Stage>("poster");
+  const [readyTheme, setReadyTheme] = useState<"light" | "dark" | null>(null);
+  // After a theme change the still image returns until the new scene has drawn.
+  const stage = progress === "ready" && readyTheme !== theme ? "loading" : progress;
   const [active, setActive] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
-  const ready = useCallback(() => setStage("ready"), []);
+  const ready = useCallback(() => {
+    setReadyTheme(theme);
+    setStage("ready");
+  }, [theme]);
   const fail = useCallback(() => setStage("failed"), []);
 
   useEffect(() => {
