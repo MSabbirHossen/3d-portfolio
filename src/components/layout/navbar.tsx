@@ -1,123 +1,107 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Container } from "./container";
-import { Button } from "@/components/ui/button";
-import { Menu, X, ArrowUpRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import { buttonStyles } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-const NAV_LINKS = [
-  { href: "/", label: "Home" },
-  { href: "/projects", label: "Projects" },
-  { href: "/skills", label: "Skills" },
-  { href: "/certifications", label: "Certifications" },
-  { href: "/experience", label: "Experience" },
-  { href: "/contact", label: "Contact" },
-];
+import { Container } from "./container";
+import { navLinks } from "./nav-links";
+import { ThemeToggle } from "./theme-toggle";
 
 export function Navbar() {
   const pathname = usePathname();
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [open, setOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      menuButton.current?.focus();
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [open]);
+
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
 
   return (
-    <header className="sticky top-0 z-40 w-full border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between">
-        {/* Brand */}
+    <header className="sticky top-0 z-40 border-b border-outline bg-canvas">
+      <Container size="wide" className="flex h-18 items-center justify-between gap-4">
         <Link
           href="/"
-          className="group flex items-center gap-2.5 text-base font-bold tracking-tight text-slate-100 focus:outline-none focus:ring-2 focus:ring-sky-400 rounded-md"
+          onClick={() => setOpen(false)}
+          className="flex min-h-11 items-center font-display text-lg font-semibold tracking-tight"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-sky-500/10 border border-sky-400/20 text-sky-400 group-hover:bg-sky-500/20 transition">
-            S
-          </span>
-          <span>Md. Sabbir Hossen</span>
+          Md. Sabbir Hossen
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden md:flex items-center gap-1" aria-label="Main Navigation">
-          {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                className={cn(
-                  "px-3 py-1.5 text-sm font-medium rounded-lg transition-colors",
-                  isActive
-                    ? "text-sky-400 bg-sky-500/10"
-                    : "text-slate-300 hover:text-slate-100 hover:bg-slate-800/50"
-                )}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
+        <nav aria-label="Main" className="hidden items-center gap-1 lg:flex">
+          {navLinks.map(({ href, label }) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={isCurrent(href) ? "page" : undefined}
+              className={cn(
+                "inline-flex h-11 items-center rounded-input px-3.5 transition-colors duration-150 hover:text-text",
+                isCurrent(href)
+                  ? "text-text underline decoration-accent decoration-2 underline-offset-8"
+                  : "text-soft",
+              )}
+            >
+              {label}
+            </Link>
+          ))}
         </nav>
 
-        {/* Actions */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="flex items-center gap-1">
+          <ThemeToggle />
           <Link
-            href="/resume/Md_Sabbir_Hossen_Resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="/resume"
+            className={buttonStyles("outline", "md", "ml-2 hidden sm:inline-flex")}
           >
-            <Button variant="outline" size="sm" className="gap-1.5 text-xs">
-              Resume <ArrowUpRight className="h-3.5 w-3.5 text-slate-400" />
-            </Button>
+            Résumé
           </Link>
+          <button
+            ref={menuButton}
+            type="button"
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            aria-label={open ? "Close menu" : "Open menu"}
+            onClick={() => setOpen(!open)}
+            className="inline-flex size-11 items-center justify-center rounded-input text-text hover:bg-raised lg:hidden"
+          >
+            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+          </button>
         </div>
-
-        {/* Mobile menu toggle */}
-        <button
-          type="button"
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-expanded={mobileMenuOpen}
-          aria-label="Toggle navigation menu"
-          className="md:hidden flex h-10 w-10 items-center justify-center rounded-lg border border-slate-800 bg-slate-900 text-slate-300 hover:text-white"
-        >
-          {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
       </Container>
 
-      {/* Mobile drawer */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-slate-800 bg-slate-950/95 px-4 py-4 space-y-2 backdrop-blur-lg">
-          {NAV_LINKS.map((link) => {
-            const isActive = pathname === link.href;
-            return (
-              <Link
-                key={link.href}
-                href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={cn(
-                  "block px-3 py-2 text-base font-medium rounded-lg transition-colors",
-                  isActive
-                    ? "text-sky-400 bg-sky-500/10"
-                    : "text-slate-300 hover:text-slate-100 hover:bg-slate-900"
-                )}
-                aria-current={isActive ? "page" : undefined}
-              >
-                {link.label}
-              </Link>
-            );
-          })}
-          <div className="pt-2 border-t border-slate-800/80">
+      <nav
+        id="mobile-menu"
+        aria-label="Main"
+        hidden={!open}
+        className="border-t border-outline bg-canvas lg:hidden"
+      >
+        <Container size="wide" className="flex flex-col py-3">
+          {[...navLinks, { href: "/resume", label: "Résumé" }].map(({ href, label }) => (
             <Link
-              href="/resume/Md_Sabbir_Hossen_Resume.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => setMobileMenuOpen(false)}
+              key={href}
+              href={href}
+              onClick={() => setOpen(false)}
+              aria-current={isCurrent(href) ? "page" : undefined}
+              className={cn(
+                "flex min-h-13 items-center font-display text-xl",
+                isCurrent(href) ? "text-accent" : "text-text",
+              )}
             >
-              <Button variant="outline" size="sm" className="w-full justify-center gap-2">
-                Download Resume <ArrowUpRight className="h-4 w-4" />
-              </Button>
+              {label}
             </Link>
-          </div>
-        </div>
-      )}
+          ))}
+        </Container>
+      </nav>
     </header>
   );
 }

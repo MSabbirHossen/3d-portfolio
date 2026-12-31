@@ -1,37 +1,52 @@
 import type { Metadata, Viewport } from "next";
+import { Inter, Sora } from "next/font/google";
 import { ReactNode } from "react";
 import { Navbar } from "@/components/layout/navbar";
 import { Footer } from "@/components/layout/footer";
+import { profileService } from "@/features/profile/service";
+import { isIndexable, siteName, siteUrl } from "@/lib/site";
+import { themeScript } from "@/lib/theme-script";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: "Md. Sabbir Hossen | Full-Stack MERN Developer & AI Integration",
-  description:
-    "Personal portfolio and technical case studies of Md. Sabbir Hossen — Full-stack developer building AI-assisted, security-conscious web applications.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://msabbirhossen.github.io"
-  ),
-  icons: {
-    icon: "/favicon.svg",
-  },
-};
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "swap" });
+const sora = Sora({ subsets: ["latin"], variable: "--font-sora", display: "swap" });
+
+export async function generateMetadata(): Promise<Metadata> {
+  const profile = await profileService.getProfile();
+  return {
+    metadataBase: new URL(siteUrl),
+    title: { default: `${siteName}, ${profile.title}`, template: `%s | ${siteName}` },
+    description: profile.mission,
+    robots: isIndexable ? undefined : { index: false, follow: false },
+    icons: { icon: "/favicon.svg" },
+  };
+}
 
 export const viewport: Viewport = {
-  themeColor: "#090d16",
-  width: "device-width",
-  initialScale: 1,
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#fafafc" },
+    { media: "(prefers-color-scheme: dark)", color: "#09090f" },
+  ],
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" className="dark">
-      <body className="flex min-h-screen flex-col bg-[#090d16] text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    // The script below may set data-theme before React starts.
+    <html lang="en" className={`${inter.variable} ${sora.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+      </head>
+      <body className="flex min-h-dvh flex-col antialiased">
+        <a
+          href="#content"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-input focus:bg-accent-fill focus:px-5 focus:py-3 focus:text-white"
+        >
+          Skip to content
+        </a>
         <Navbar />
-        <div className="flex-1">{children}</div>
+        <main id="content" tabIndex={-1} className="flex-1 outline-none">
+          {children}
+        </main>
         <Footer />
       </body>
     </html>

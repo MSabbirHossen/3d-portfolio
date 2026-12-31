@@ -1,56 +1,58 @@
 import React from "react";
 import Link from "next/link";
+import { ExternalLink } from "@/components/ui/button";
+import { profileService } from "@/features/profile/service";
 import { Container } from "./container";
 
-export function Footer() {
-  const currentYear = new Date().getFullYear();
+const pages = [
+  { href: "/projects", label: "Work" },
+  { href: "/about", label: "About" },
+  { href: "/skills", label: "Skills" },
+  { href: "/experience", label: "Experience" },
+  { href: "/education", label: "Education" },
+  { href: "/certifications", label: "Certificates" },
+  { href: "/resume", label: "Résumé" },
+  { href: "/contact", label: "Contact" },
+  { href: "/privacy", label: "Privacy" },
+];
+
+const linkStyles =
+  "inline-flex min-h-11 items-center text-soft transition-colors duration-150 hover:text-text";
+
+export async function Footer() {
+  const [profile, channels] = await Promise.all([
+    profileService.getProfile(),
+    profileService.getChannels(),
+  ]);
 
   return (
-    <footer className="w-full border-t border-slate-800/80 bg-slate-950/90 py-12 text-slate-400">
-      <Container className="flex flex-col items-center justify-between gap-6 sm:flex-row">
-        <div className="flex flex-col items-center gap-1 sm:items-start">
-          <p className="text-sm font-medium text-slate-300">
-            Md. Sabbir Hossen
-          </p>
-          <p className="text-xs text-slate-500">
-            Full-Stack Developer · Medina, Saudi Arabia
-          </p>
+    <footer className="mt-24 border-t border-outline">
+      <Container size="wide" className="grid gap-10 py-12 md:grid-cols-[1.2fr_2fr]">
+        <div>
+          <p className="font-display text-xl font-semibold">{profile.name}</p>
+          <p className="mt-2 text-soft">{profile.title}</p>
+          <p className="text-soft">{profile.location}</p>
         </div>
-
-        <div className="flex items-center gap-6 text-xs text-slate-400">
-          <Link
-            href="https://github.com/MSabbirHossen"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-sky-400 transition"
-          >
-            GitHub
-          </Link>
-          <Link
-            href="https://www.linkedin.com/in/sabb1rhossen/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hover:text-sky-400 transition"
-          >
-            LinkedIn
-          </Link>
-          <Link
-            href="/contact"
-            className="hover:text-sky-400 transition"
-          >
-            Contact
-          </Link>
-          <Link
-            href="/admin/login"
-            className="text-slate-600 hover:text-slate-400 transition"
-          >
-            CMS
-          </Link>
+        <div className="grid gap-6">
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6">
+            {pages.map(({ href, label }) => (
+              <Link key={href} href={href} className={linkStyles}>
+                {label}
+              </Link>
+            ))}
+          </nav>
+          <ul aria-label="Profiles" className="flex flex-wrap gap-x-6 border-t border-outline pt-4">
+            {channels
+              .filter(({ href }) => href.startsWith("https://"))
+              .map(({ name, href }) => (
+                <li key={name}>
+                  <ExternalLink href={href} className={linkStyles}>
+                    {name}
+                  </ExternalLink>
+                </li>
+              ))}
+          </ul>
         </div>
-
-        <p className="text-xs text-slate-600">
-          © {currentYear} All rights reserved.
-        </p>
       </Container>
     </footer>
   );
