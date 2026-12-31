@@ -1,614 +1,333 @@
 # Dynamic 3D Portfolio & Personal CMS — Implementation Plan
 
 **Document ID:** PORTFOLIO-IMP-001  
-**Version:** 1.0  
-**Date:** 2026-10-13  
-**Status:** Proposed execution baseline; Phase 0 repository audit is mandatory  
+**Version:** 2.0  
+**Date:** 2027-01-01  
+**Replaces:** v1.0 (2026-10-13), kept in Git history  
 **Product owner:** Md. Sabbir Hossen  
-**Reference repository:** `https://github.com/MSabbirHossen/MSabbirHossen.github.io`  
-**Baseline website:** `https://msabbirhossen.github.io/`  
-**Delivery approach:** Next.js full-stack; premium minimal UI with selective 3D; content migration; phased MVP → V1.5 → V2.
+**Decision record:** `docs/ADR/0003-public-site-first-delivery-order.md`  
+**Existing site:** https://msabbirhossen.github.io/  
+**Existing repository:** https://github.com/MSabbirHossen/MSabbirHossen.github.io
 
-> **Usage:** Place this document at `docs/IMPLEMENTATION_PLAN.md`. Execute one ticket at a time. The PRD determines *scope*, the TRD determines *technical contracts*, the Backend Schema document refines *data models*, the App Flow document governs *journeys and states*, and the UI/UX Brief governs *presentation*. Disagreements must be recorded and resolved in an architecture decision record (ADR), not silently guessed. This is a plan, not evidence of an implemented system.
+> The PRD sets scope, the TRD sets technical contracts, BACKEND_SCHEMA sets data models, APP_FLOW sets journeys, and the UI/UX brief sets the look. **This plan sets the order of work and what belongs to each release.** Phase numbers in the other documents use the old order; ADR 0003 §2.7 maps them. This is a plan, not proof that anything is built. Progress lives in `docs/IMPLEMENTATION_STATUS.md`.
 
 ---
 
-## 1. Executive execution strategy
+## 1. Strategy
 
-### 1.1 Non-negotiable decisions
+**Launch the public site with its 3D hero first. Add the admin panel afterwards.**
 
-- **Runtime:** Next.js App Router + React + strict TypeScript. Server components for content-first public pages; client components only where necessary.
-- **API:** Versioned Next.js route handlers at `/api/v1`; thin handlers with services/repositories, Zod validation and standardized response/error envelopes.
-- **Persistence:** MongoDB Atlas via Mongoose; Cloudinary for managed media; no MongoDB credentials in the browser.
-- **Admin identity:** Firebase Authentication; Firebase Admin SDK for server verification; secure session cookie; single-owner UID allowlist enforced server-side on all write operations.
-- **Experience:** HTML content remains usable with JavaScript/WebGL unavailable; React Three Fiber/Drei progressively enhance selected sections.
-- **Publishing:** `draft → published → archived` workflow, controlled preview, optimistic revision checks, audit events, and cache revalidation.
-- **Quality:** WCAG 2.2 AA target, Core Web Vitals at p75, automated checks and verifiable release gates.
-- **Migration:** Inventory, map, import, verify and reconcile existing content; never replace production data from generated examples.
-
-### 1.2 Release boundaries
-
-| Release | Phases | Release promise | Not required yet |
+| Release | Phases | What you get | Accounts needed |
 |---|---|---|---|
-| MVP | 0–6 | Secure owner CMS; migrated portfolio; projects/certificates/skills/education/experience/resume/contact; responsive public site; selective 3D with fallback; deployed and monitored | AI assistant, audience-specific pages, research/blog editor, advanced 3D world |
-| V1.5 | 7–9 | Audience-aware public journeys, research/blog/timeline/revisions, optional GitHub integration and richer analytics | Complex AI, multilingual editorial workflow, fully immersive 3D |
-| V2 | 10 | Optional experiments validated by usage and technical feasibility | No unconditional commitments |
+| **1. Public launch** | 0–4 | Every main public page with current content, dark and light themes, the 3D hero with a still-image fallback, live on Vercel | Vercel |
+| **2. CMS** | 5–8 | Private admin panel, database, media uploads, contact form and inbox. Content is edited without code | MongoDB Atlas, Firebase, Cloudinary, email provider if used |
+| **3. Growth** | 9–12 | Audience pages, blog and research, integrations, optional experiments | Decided per feature |
 
-### 1.3 Work management model
+### 1.1 Rules that do not change
+- Next.js App Router with strict TypeScript. Public pages are server-rendered.
+- All text, links and navigation are normal HTML. 3D is decoration and never required.
+- Pages read content through services and repositories (ADR 0002), never directly from files or the database.
+- No invented projects, dates, results, testimonials or numbers.
+- WCAG 2.2 AA is the target, along with LCP ≤ 2.5 s, INP ≤ 200 ms and CLS ≤ 0.1 at the 75th percentile.
+- The existing site stays live and untouched until the owner approves a cutover.
+- No CMS code, database or login work starts before Gate G4 passes.
 
-- Track every work item as `IMP-P{phase}-{number}` with owner, dependencies, priority, scope, acceptance tests and artifact links.
-- Statuses: `Backlog → Ready → In progress → In review → Verified → Done`; `Blocked` requires a written reason.
-- Limit an AI agent to one bounded ticket per coding pass; do not permit a cross-phase rewrite without an approved ADR.
-- Every phase ends with a human-readable walkthrough, changed-file list, tests executed, known issues and rollback instructions.
-- Suggested estimates below are **relative effort bands**, not delivery promises: S (≤ half day), M (~1–2 focused days), L (~3–5 days), XL (split before starting). Actual durations depend on source audit and developer capacity.
-
----
-
-## 2. Project organization and engineering workflow
-
-### 2.1 Target repository layout
-
-```text
-/
-├── docs/
-│   ├── PRD.md
-│   ├── TRD.md
-│   ├── APP_FLOW.md
-│   ├── UI_UX_DESIGN_BRIEF.md
-│   ├── BACKEND_SCHEMA.md
-│   ├── IMPLEMENTATION_PLAN.md
-│   ├── AUDIT.md
-│   ├── CONTENT_INVENTORY.csv
-│   ├── MIGRATION.md
-│   ├── API.md
-│   ├── RUNBOOK.md
-│   ├── TEST_MATRIX.md
-│   └── ADR/
-├── src/
-│   ├── app/
-│   │   ├── (public)/
-│   │   ├── (admin)/admin/
-│   │   └── api/v1/
-│   ├── components/{ui,layout,three}/
-│   ├── features/{projects,certifications,skills,education,experience,media,auth,contact,settings,resume}/
-│   ├── lib/{db,firebase,auth,validation,seo,cloudinary,observability}/
-│   ├── styles/
-│   └── types/
-├── scripts/{migrate,verify}/
-├── tests/{unit,integration,e2e,fixtures}/
-├── public/
-├── .github/workflows/
-├── .env.example
-└── package.json
-```
-
-File structure is an initial convention. Reconcile with the actual repository after Phase 0 and document deviations.
-
-### 2.2 Branch and pull-request discipline
-
-- Protected default branch, feature branches named `feat/imp-pX-task`, `fix/...`, or `docs/...`.
-- PR template: purpose, PRD/TRD references, schema/API changes, UI screenshots, accessibility check, tests, migration effects, rollback.
-- Required checks: format, lint, TypeScript, unit/integration tests, production build, dependency/secret scanning, smoke E2E for affected critical flows.
-- Database changes require migration/index plan and backward-compatible transition where possible.
-- Never commit `.env.local`, Firebase service-account keys, MongoDB URIs, or Cloudinary secrets.
-
-### 2.3 Environments
-
-| Environment | Purpose | Data | Rules |
-|---|---|---|---|
-| Local | Developer and AI-agent validation | Mock or isolated development dataset | No production credentials |
-| Preview | PR review and QA | Dedicated preview/test resources | Admin protected; indexed by no search engines |
-| Production | Public portfolio and live owner CMS | Production Atlas and Cloudinary | Least privilege, backups, monitoring, approved migrations |
+### 1.2 How work is tracked
+- Task IDs are `IMP-P{phase}-{number}`. Work on one task at a time, following the loop in `AGENTS.md` §3.
+- Statuses: `Not started`, `In progress`, `Blocked`, `Done`. A task is `Done` only with evidence.
+- Effort is relative, not a promise: **S** small, **M** medium, **L** large. Split anything bigger.
+- A phase closes only when its gate passes and the owner agrees.
 
 ---
 
-## 3. Dependency map and critical path
+## 2. Order of work
 
 ```mermaid
 flowchart TD
-  P0[Phase 0: Audit + inventory] --> P1[Phase 1: Foundation + design tokens]
-  P1 --> P2[Phase 2: Firebase sessions + MongoDB + security]
-  P2 --> P3[Phase 3: Projects + media CMS]
-  P3 --> P4[Phase 4: Other MVP content + contact]
-  P4 --> P5[Phase 5: Public site + selective 3D]
-  P5 --> P6[Phase 6: Import + verify + production launch]
-  P6 --> P7[Phase 7: Audience experiences]
-  P6 --> P8[Phase 8: Editorial + research + revisions]
-  P7 --> P9[Phase 9: Integrations + analytics]
-  P8 --> P9
-  P9 --> P10[Phase 10: Optional V2]
+  P0[0 Audit - done] --> P1[1 Finish the foundation]
+  P1 --> P2[2 Content and public pages]
+  P2 --> P3[3 The 3D hero]
+  P3 --> P4[4 Public launch]
+  P4 --> P5[5 Database, login, security]
+  P5 --> P6[6 Projects and media CMS]
+  P6 --> P7[7 Remaining CMS and contact inbox]
+  P7 --> P8[8 Import content and switch to the database]
+  P8 --> P9[9 Audience pages]
+  P8 --> P10[10 Blog and research]
+  P9 --> P11[11 Integrations]
+  P10 --> P11
+  P11 --> P12[12 Optional experiments]
 ```
 
-**Important dependencies:** verified source data before migration; verified admin session before any admin mutation; media persistence before publishing project galleries; content read APIs before public dynamic rendering; fallback and accessibility tests before activating 3D on production; restores validated before launch.
+The hero's art direction (`IMP-P3-01`) may start during Phase 2, because it depends only on the design tokens.
 
 ---
 
-## 4. Phase 0 — Repository audit and migration inventory [P0 / mandatory]
+# Release 1: Public launch
 
-**Goal:** Establish facts about the existing portfolio before modifying it. **No application rewrite yet.**
+## 3. Phase 0 — Audit (done)
 
-| Task | Implementation work | Output / proof | Effort |
+Complete as of 2026-10-13. The audit describes commit `db32ec5` of the existing site and is now a historical snapshot. `IMP-P2-01` and `IMP-P2-02` replace it as the source for content.
+
+## 4. Phase 1 — Finish the foundation
+
+`IMP-P1-01`, `-03` and `-04` delivered the app, service layer and unit tests. `IMP-P1-02` delivered the components but not the approved design tokens. These tasks remain:
+
+| Task | Work | Done when | Effort |
 |---|---|---|---|
-| IMP-P0-01 | Clone/read existing repository; log branch, commit, commands, directory structure, installed dependencies and current deployment | `docs/AUDIT.md` with evidence | M |
-| IMP-P0-02 | Enumerate routes/components: hero, about, skills, education, certificates, projects, contact, GitHub stats, theme and forms | Route/component matrix | M |
-| IMP-P0-03 | Extract source records and assets without asserting they are complete or authentic | `docs/CONTENT_INVENTORY.csv`, asset manifest | M |
-| IMP-P0-04 | Identify missing/duplicate records, broken URLs, hardcoded strings, Firebase/EmailJS dependencies and potential secrets | Issues register, credential remediation plan | M |
-| IMP-P0-05 | Map each existing record to target schemas, slug policies and media references | `docs/MIGRATION.md`, sample normalized fixtures | M |
-| IMP-P0-06 | Resolve PRD/TRD/schema conflicts, launch domain strategy and content retention rules | ADRs and approved MVP backlog | S–M |
+| IMP-P1-07 | **Do this first.** Upgrade Next.js from 16.4.0 to a patched release and update the other packages `npm audit` reports | No critical or high advisories remain, or each exception is written down; lint, types, tests and build pass | S |
+| IMP-P1-08 | Replace the sky-blue styling with the brief's colour, type, spacing and motion tokens (brief §4 and §7.2) | Components use tokens, not hardcoded colours | M |
+| IMP-P1-09 | Light, dark and system themes with no flash on load | Both themes pass contrast checks and the choice persists | M |
+| IMP-P1-10 | Remove links to pages that do not exist, including the public "Owner CMS" link | No visible link returns 404 | S |
+| IMP-P1-06 | 404, error and loading screens, skip link, default metadata | Checked on mobile and desktop | S |
+| IMP-P1-11 | Move the projects endpoint to `/api/v1/public/projects`; rename the owner UID variable in `.env.example` (ADR 0003) | Tests cover the new path | S |
+| IMP-P1-05 | GitHub Actions for lint, types, tests and build; Playwright smoke test; formatting check | Checks pass on a pull request | M |
 
-**Gate G0:** Audit identifies exact source commit, all content sources/assets, target field mappings, gaps, migration repeatability strategy, and signed-off decisions. Do not guess missing biographical details.
+**Gate G1:** A fresh clone installs, checks and builds cleanly in CI. Both themes work. No broken links. No unexplained critical or high advisories.
 
----
+## 5. Phase 2 — Content and public pages
 
-## 5. Phase 1 — Repository foundation, design system and CI [P0]
+### 5.1 Content
 
-| Task | Implementation work | Acceptance evidence | Effort |
+| Task | Work | Done when | Effort |
 |---|---|---|---|
-| IMP-P1-01 | Create or migrate to Next.js App Router + strict TypeScript; define supported runtime/Node version | `dev`, `build`, `typecheck` work | M |
-| IMP-P1-02 | Configure Tailwind, shadcn/ui primitives, global fonts, theme tokens, responsive containers, reusable layouts | Storybook or visual component gallery, contrast checks | M |
-| IMP-P1-03 | Establish feature-oriented services, repositories, DTOs, error types and Zod patterns | Example vertical slice + architecture ADR | M |
-| IMP-P1-04 | Setup ESLint/Prettier, Vitest, Testing Library, Playwright, commit hooks where warranted | Passing starter test suite | M |
-| IMP-P1-05 | GitHub Actions and preview deployment with safe env separation | Green CI and publicly inaccessible admin preview | M |
-| IMP-P1-06 | Add 404/error/loading shells, metadata defaults, CSP planning and consent/privacy copy placeholders | Screens tested mobile + desktop | S–M |
+| IMP-P2-01 | Script that loads the existing portfolio's `src/data/` as modules (MIGRATION §1.1), validates it with Zod and writes typed content files. Record the source commit. Include a check mode | Running it twice gives identical files; the check fails when they are out of date | L |
+| IMP-P2-02 | Reconcile the result with the live site: projects, education, experience, certificates, skills, profile and links | A report lists every record and any difference; the owner confirms it | M |
+| IMP-P2-03 | File-backed repositories and services for every content type, replacing the two hardcoded sample projects | Pages and tests use the services only | M |
+| IMP-P2-04 | Copy and optimise the screenshots, resume and icons in use | Every referenced file exists, with alt text and dimensions | M |
 
-**Gate G1:** Clean fresh install, production build, documented setup, working CI, mobile shell, accessible components, no credentials committed.
+Keep the existing Bengali and Arabic text in the generated files even though Release 1 shows English only (see §16).
 
----
+### 5.2 Pages
 
-## 6. Phase 2 — Auth, database, API foundation and security [P0]
-
-| Task | Implementation work | Acceptance evidence | Effort |
+| Task | Work | Done when | Effort |
 |---|---|---|---|
-| IMP-P2-01 | Create Atlas dev/prod configuration and cached Mongoose connection | Test isolated from prod; connection errors sanitized | M |
-| IMP-P2-02 | Implement shared schema fields, strict Zod contracts, typed DTO projection, index bootstrap | Schema and unique-index tests | M |
-| IMP-P2-03 | Configure Firebase web Auth and Admin SDK, trusted provider, UID allowlist | Unauthorized identity rejected | M |
-| IMP-P2-04 | Implement `POST /api/v1/auth/session`, `DELETE /api/v1/auth/session`, secure HttpOnly session cookies, CSRF/origin protections | Verified login/session/logout E2E | L |
-| IMP-P2-05 | Add server-side `requireOwner()` in every admin API handler and SSR admin entry; no client-only security | Negative tests for arbitrary users/expired sessions | M |
-| IMP-P2-06 | Implement normalized API errors (`400`, `401`, `403`, `404`, `409`, `422`, `429`, `500`) and observability hooks | Contract tests, correlation IDs | M |
-| IMP-P2-07 | Add audit log foundation, rate limiting and security headers; define retention rules | Abuse/security test report | M |
+| IMP-P2-05 | Shared header, mobile menu, footer and section layouts | Menu works by keyboard, touch and screen reader | M |
+| IMP-P2-06 | Homepage in the brief's order (§6.1), with space reserved for the hero and a still image in place | Identity and main buttons are visible without JavaScript | L |
+| IMP-P2-07 | `/projects` with search and filters | Filters survive reload and Back; empty state works | M |
+| IMP-P2-08 | `/projects/[slug]` case studies | All 10 current projects render; missing fields are left out; unknown slugs return 404 | L |
+| IMP-P2-09 | `/about`, `/skills`, `/experience`, `/education` | Dates match the existing site's current data | M |
+| IMP-P2-10 | `/certifications` and `/certifications/[slug]` | Verification links work | M |
+| IMP-P2-11 | `/resume` as HTML plus PDF | The PDF is the current version | S |
+| IMP-P2-12 | `/contact` with WhatsApp, email and social links, and `/privacy` | Every link opens the right destination; there is no form yet | S |
+| IMP-P2-13 | Metadata, Open Graph images, sitemap, robots, canonical URLs and structured data | Checked in the built HTML | M |
 
-**Gate G2:** Only the allowlisted owner reaches protected reads/writes; expired and forged tokens fail; sessions revoke/expire correctly; CSRF is addressed; no secret leaks in responses or logs.
+**Gate G2:** Every page works on mobile, tablet and desktop, in both themes, by keyboard, and without 3D. The owner has confirmed the content.
 
----
+## 6. Phase 3 — The 3D hero
 
-## 7. Phase 3 — Projects and media CMS vertical slice [P0]
+One carefully made scene, following brief §7.1: an abstract engineered workspace, calm studio light and slight movement.
 
-| Task | Implementation work | Acceptance evidence | Effort |
+| Task | Work | Done when | Effort |
 |---|---|---|---|
-| IMP-P3-01 | `projects` model: slug, title, summary, content blocks, tech references, media, URLs, status, SEO, sort order, revisions | Validation/index/model tests | M |
-| IMP-P3-02 | `mediaAssets` model; signed Cloudinary upload request, upload verification, type/size policy and ownership | Forbidden uploads and forged callbacks rejected | L |
-| IMP-P3-03 | Admin project list with pagination, filtering, search, sortable featured flags | Keyboard-accessible table flows | M |
-| IMP-P3-04 | Create/edit project form with slug checks, client/server Zod, dirty state and preview | Save/reload data integrity test | L |
-| IMP-P3-05 | Draft/publish/archive; revision-based optimistic concurrency; audit changes and revalidate public paths | Stale update gets `409`; publish updates public view | L |
-| IMP-P3-06 | Media library selection, alt text, image optimization, reference tracking and safe delete | Referenced media cannot be orphaned | M |
-| IMP-P3-07 | Public `GET /api/v1/projects` and `GET /api/v1/projects/:slug`; publish-only DTO | Draft never appears anonymously | M |
+| IMP-P3-01 | Two or three hero directions as still images | The owner picks one | M |
+| IMP-P3-02 | Add Three.js, React Three Fiber and Drei after checking they work with the installed React version | The hero is its own client component and loads only on the homepage | S |
+| IMP-P3-03 | Build the scene: model or geometry, materials, light, fixed camera | It matches the chosen direction in both themes; any asset's licence is recorded | L |
+| IMP-P3-04 | Render the still image from the same camera angle | Swapping the image for the scene causes no layout shift | S |
+| IMP-P3-05 | Gentle response to the pointer and slow ambient movement | No per-frame React state updates; touch scrolling is unaffected | M |
+| IMP-P3-06 | Fallbacks for reduced motion, data saving, no WebGL, failed load and lost context | Each case is tested and shows the still image | M |
+| IMP-P3-07 | Performance: cap pixel ratio, compress assets, pause when hidden or off screen | Transfer is within the brief's 500 KB–1 MB starting budget for the 3D asset; results recorded on a real mid-range phone | M |
 
-**Gate G3:** Log in → create project → upload images → preview → publish → view publicly → edit → archive works end-to-end; draft/media/authorization boundaries withstand negative tests.
+**Gate G3:** The homepage meets its performance budget in lab tests with the scene on. Every fallback works. Other pages load no 3D code. If the scene cannot meet the budget, launch with the still image and keep improving it.
 
----
+## 7. Phase 4 — Public launch
 
-## 8. Phase 4 — Remaining MVP CMS modules [P0]
-
-| Task | Implementation work | Acceptance evidence | Effort |
+| Task | Work | Done when | Effort |
 |---|---|---|---|
-| IMP-P4-01 | Certifications CRUD: issuer, dates, credential URL, validation and uploaded proof | Public verification and upload tests | M |
-| IMP-P4-02 | Skills CRUD: categories, ordering, evidence/related-project references | References validated | M |
-| IMP-P4-03 | Education + experience CRUD and chronology rules | Valid date-range and sorting tests | M |
-| IMP-P4-04 | `siteSettings`, `pageContent`, navigation and SEO controls | Edits propagate to approved public pages | M |
-| IMP-P4-05 | Resume versions: published PDF management, downloads, integrity and ownership | Correct active file served | M |
-| IMP-P4-06 | Contact form: rate-limit, honeypot/abuse controls, validation, message storage/notification strategy | No unrestricted relay; spam cases handled | L |
-| IMP-P4-07 | Owner message inbox with status changes, PII safe handling and retention | Authenticated-only inbox, audit test | M |
-| IMP-P4-08 | Shared editor features: unsaved warnings, empty/error/loading states, delete confirmation | CMS UX test matrix | M |
+| IMP-P4-01 | Playwright tests for the main journeys: find a project, open the resume, reach contact, switch theme, use the menu | They pass in CI | M |
+| IMP-P4-02 | Accessibility pass: automated checks, keyboard and screen reader | No unresolved critical issue | M |
+| IMP-P4-03 | Performance and SEO pass on the production build | Results recorded; exceptions approved | M |
+| IMP-P4-04 | Security headers and content security policy, dependency check and secret scan | No unresolved critical or high finding | S |
+| IMP-P4-05 | Rerun the content script and compare with the live site | No unexplained difference | S |
+| IMP-P4-06 | Vercel project and preview deployment, with previews hidden from search engines | The owner reviews on a phone and a computer | S |
+| IMP-P4-07 | Production deployment at its own address, smoke test and rollback test | The owner approves before deployment; rollback is proven | S |
+| IMP-P4-08 | Decide how this site and the existing one relate: which is canonical, redirects, and what happens to pages with no equivalent here | Written as an ADR | S |
 
-**Gate G4:** Owner can manage every MVP content type without code changes; public content visibility obeys publication state; no private messages, resumes-in-draft or admin metadata are exposed.
+`IMP-P4-08` must cover the existing `/recruiter`, `/developer` and `/guide` pages and the Bengali and Arabic versions. None of them is part of Release 1.
+
+**Gate G4 (public launch):** All items in §13.1 have evidence and the owner has approved.
 
 ---
 
-## 9. Phase 5 — Public experience and progressive 3D [P0]
+# Release 2: CMS
 
-| Task | Implementation work | Acceptance evidence | Effort |
+Release 2 needs MongoDB Atlas and Firebase from Phase 5, and Cloudinary from Phase 6. The owner creates the accounts and enters the secrets. The public site keeps running on its content files until Phase 8.
+
+## 8. Phase 5 — Database, login and security
+
+| Task | Work | Done when | Effort |
 |---|---|---|---|
-| IMP-P5-01 | Implement `/`, `/about`, `/projects`, `/projects/[slug]`, `/skills`, `/experience`, `/education` | Screenshot/a11y/responsive coverage | L |
-| IMP-P5-02 | Implement `/certifications`, `/certifications/[slug]`, `/resume`, `/contact`, `/privacy` | Route tests and SEO metadata checks | L |
-| IMP-P5-03 | Build genuine CMS-backed server-rendered pages, sitemap, canonical, OG metadata and structured data where valid | View-source/indexability tests | M |
-| IMP-P5-04 | Hero 3D island using React Three Fiber, lazy GLB assets, static image fallback and explicit low-motion behavior | WebGL-off, slow-device and reduced-motion tests | L |
-| IMP-P5-05 | Project grid with lightweight hover depth/motion and static alternatives; no essential information inside canvas alone | Keyboard and touch parity | M |
-| IMP-P5-06 | Responsive polish for touch, tablet, desktop, dark/light/system; no horizontal overflow | Device matrix and UX acceptance | L |
-| IMP-P5-07 | Optimize bundle/asset budgets and verify real-user vitals instrumentation | Lighthouse lab and field measurement plan | M |
+| IMP-P5-01 | ADRs for the stored project schema, text format, edits to published content, session length and CSRF method | Accepted before any model is written | M |
+| IMP-P5-02 | MongoDB connection with separate development and production databases | Connection errors reveal nothing sensitive | M |
+| IMP-P5-03 | Shared schema fields, validation, public projections and index scripts | Tests cover validation and unique indexes | M |
+| IMP-P5-04 | Firebase Google sign-in, checked on the server against one owner UID | Any other account is refused | M |
+| IMP-P5-05 | `POST /api/v1/auth/session`, `GET /auth/me`, `POST /auth/logout` with secure cookies and CSRF protection | Sign-in, expiry and sign-out are tested | L |
+| IMP-P5-06 | One `requireAdmin()` check used by every admin page and endpoint | Tests with no session, a forged session and the wrong user all fail safely | M |
+| IMP-P5-07 | Rate limiting, audit log and safe error logging | Abuse tests pass; logs contain no secrets | M |
 
-**Gate G5:** Every MVP public route works without special hardware; key content renders without WebGL; reduced motion/keyboard/screen reader usability pass; performance regressions documented and fixed before launch.
+**Gate G5:** TST-001 to TST-004 and TST-022 pass. Only the owner can reach any admin page or endpoint.
 
----
+## 9. Phase 6 — Projects and media CMS
 
-## 10. Phase 6 — Migration, stabilization and MVP production launch [P0]
-
-| Task | Implementation work | Acceptance evidence | Effort |
+| Task | Work | Done when | Effort |
 |---|---|---|---|
-| IMP-P6-01 | Implement deterministic idempotent import script with `--dry-run`, source identifiers and mapping logs | Re-run does not duplicate content | L |
-| IMP-P6-02 | Import verified projects, credentials, skills, education, experience, profile, resumes and assets | Source→destination reconciliation report | L |
-| IMP-P6-03 | Verify URLs, media, SEO redirects, slugs and historical external links | Zero unexplained missing high-priority items | M |
-| IMP-P6-04 | Execute security audit, E2E regression, accessibility audit and performance budget check | Signed QA matrix | L |
-| IMP-P6-05 | Configure production env, Atlas access, Cloudinary, Firebase domains, monitoring and backups | Deployment/config checklist; restore rehearsal | M |
-| IMP-P6-06 | Deploy preview → staged smoke test → controlled production cutover | Smoke logs, deployment ID, rollback notes | M |
-| IMP-P6-07 | Verify contact delivery, analytics privacy, robots/sitemap, HTTPS, cache revalidation and admin publish flow on live | Post-launch checklist | M |
+| IMP-P6-01 | Project model and MongoDB repository behind the existing interface. Status can change only through publish actions | The same service tests pass for both repositories | M |
+| IMP-P6-02 | Signed Cloudinary uploads, verified by the server | Forged and oversized uploads are refused | L |
+| IMP-P6-03 | Admin layout and project list with search, filters and paging | Works by keyboard and on mobile | M |
+| IMP-P6-04 | Project editor with validation, slug check and unsaved-changes warning | Save and reload keep every field | L |
+| IMP-P6-05 | Private preview, publish, unpublish and archive, with revision checks and page refresh | A stale edit returns 409; drafts never appear publicly | L |
+| IMP-P6-06 | Media library with alt text and protection for files in use | A file used by a published page cannot be deleted | M |
 
-**Gate G6 / MVP go-live:** Complete the release acceptance checklist (Section 17). Cut over only after rollback is tested and migration records reconcile.
+**Gate G6:** TST-005 to TST-014 pass in a test environment, from sign-in to publish to archive.
 
----
+## 10. Phase 7 — Remaining CMS and contact inbox
 
-## 11. Phases 7–10 — Post-MVP delivery
+| Task | Work | Done when | Effort |
+|---|---|---|---|
+| IMP-P7-01 | Certificates, with publish and unpublish | Create, edit, publish and hide are tested | M |
+| IMP-P7-02 | Skills, education and experience | Dates and ordering are validated | M |
+| IMP-P7-03 | Profile, navigation, page content, SEO and site settings | Changes appear on the right pages | M |
+| IMP-P7-04 | Resume versions | The right PDF is served | S |
+| IMP-P7-05 | Contact form and `POST /api/v1/contact` with spam protection and rate limits. WhatsApp and email stay available | TST-015 and TST-016 pass | L |
+| IMP-P7-06 | Private inbox, retention rule and updated privacy page | Only the owner can read messages | M |
+| IMP-P7-07 | Dashboard with real counts, and audit log view | No placeholder numbers | S |
 
-### Phase 7 — Audience modes [V1.5]
+**Gate G7:** The owner can manage every content type in the test environment without touching code.
 
-- IMP-P7-01: Shared audience selector (recruiter/client/developer/researcher/visitor); explicit user choice, accessible switching.
-- IMP-P7-02: `/for/[audience]` allowlisted routes and page templates; server-render indexable pages where appropriate.
-- IMP-P7-03: Content ranking by tagged relevance; never separate duplicate records per audience.
-- IMP-P7-04: Preference persistence only with appropriate privacy behavior; manual override always available.
-- **Gate G7:** Every audience route clearly exposes relevant verified content; default experience remains functional and accessible.
+## 11. Phase 8 — Import content and switch to the database
 
-### Phase 8 — Editorial, research, timeline and richer revisions [V1.5]
+| Task | Work | Done when | Effort |
+|---|---|---|---|
+| IMP-P8-01 | Import the content files into MongoDB as drafts, with a dry run and stable source IDs | A second run creates no duplicates and does not overwrite CMS edits | L |
+| IMP-P8-02 | Import media and link it to its records | No missing files | M |
+| IMP-P8-03 | Compare the database with the content files; the owner approves publication | No unexplained difference | M |
+| IMP-P8-04 | Backup and a real restore in a separate database | Restored records match | M |
+| IMP-P8-05 | Switch public pages to the database behind a setting | Pages match before and after; switching back works | M |
+| IMP-P8-06 | Full security review, runbook and production release | Critical and high findings are fixed; the owner approves | L |
 
-- IMP-P8-01: Research/publications model, links/DOIs and collaboration details; no invented papers.
-- IMP-P8-02: Blog authoring, drafts, sanitized rich text or Markdown, RSS, schema metadata and editorial preview.
-- IMP-P8-03: Timeline and achievements collections with public views.
-- IMP-P8-04: Admin-facing content diff/history and restore backed by `contentRevisions`.
-- IMP-P8-05: Optional redirects manager for renamed routes/slugs.
-- **Gate G8:** Editors can publish, revise, restore and unpublish without losing history; public only sees published approved data.
+From this point the CMS is where content is edited, and the content script is retired.
 
-### Phase 9 — Integrations and operations [V1.5]
-
-- IMP-P9-01: GitHub API sync with rate-limit/backoff, explicit owner control and cached data; never overwrite editorial copy automatically.
-- IMP-P9-02: Privacy-aware analytics events and conversion reports; documentation for opt-out/retention.
-- IMP-P9-03: Index/backup verification automation, incident runbooks, alert triage, dependency maintenance.
-- IMP-P9-04: Search and command palette, including no-result/keyboard states.
-- **Gate G9:** Integrations degrade gracefully, consume no exposed secrets, and do not interrupt the public site.
-
-### Phase 10 — Optional V2 experiments
-
-- AI assistant grounded strictly in published portfolio content, source-linked, rate-limited, evaluated for hallucinations and privacy.
-- Additional locales (English/Bengali/Arabic) with editorial translation lifecycle and RTL support where applicable.
-- Advanced 3D showroom only if metrics support the cost; retained static/low-motion modes.
-- **Gate G10:** Separate ADR, threat model, accessibility/performance budget and opt-in release approval per experiment.
+**Gate G8 (CMS launch):** All items in §13.2 have evidence and the owner has approved.
 
 ---
 
-## 12. Canonical API implementation sequence
+# Release 3: Growth
 
-**Contract authority:** TRD Section 6 and Backend Schema Section 8. Confirm exact payloads and names there before implementation; do not generate incompatible parallel APIs.
+## 12. Phases 9–12
 
-1. **Authentication:** `POST /api/v1/auth/session`, `DELETE /api/v1/auth/session`, owner/session introspection according to TRD.
-2. **Public reads:** `GET /api/v1/projects`, `GET /api/v1/projects/:slug`; then certificates, skills, education, experience, site content, resume.
-3. **Admin CRUD:** `/api/v1/admin/projects`, `/api/v1/admin/projects/:id`, equivalent approved collection routes; perform owner check before database mutation.
-4. **Publishing:** explicit publish/archive actions with `expectedRevision` (or governing TRD precondition format), atomic revision increment and cache invalidation.
-5. **Media:** signed upload initialization → Cloudinary client upload → server verification/finalization → asset reference association. Do not trust client-supplied `secure_url` alone.
-6. **Contact:** public `POST` validates payload, rate-limits and stores/delivers safely; owner-only moderation endpoints.
+Each phase needs its own detailed task list and owner approval before it starts.
 
-### Common API invariants
-
-- Preserve `/api/v1` base; consistent response envelope, pagination DTO, stable error codes and validated route params.
-- Never return draft/private content or raw Mongoose documents from public endpoints.
-- Restrict admin list and media reads using owner authorization, not merely client route guards.
-- Use optimistic concurrency (`409`) for stale edits; validate referential integrity before publishing.
-- Rate-limit unsafe public endpoints and sensitive session operations.
-- Add contract tests for accepted, rejected, unauthorized and conflict requests.
-
----
-
-## 13. Schema implementation order and data migration safeguards
-
-| Order | Collection/group | Key implementation note |
+| Phase | Scope | Gate |
 |---|---|---|
-| 1 | `admins`, `auditLogs`, `contentRevisions` | UID ownership, immutable audit trails, bounded revisions |
-| 2 | `mediaAssets` | Provider IDs, mime/type/size limits, references |
-| 3 | `projects` | Unique slugs, publication state, version, SEO |
-| 4 | `certifications`, `skills` | Issuer/verification rules and project references |
-| 5 | `educations`, `experiences` | Date precision and ordering |
-| 6 | `siteSettings`, `pageContent`, `navigation`, `resumeVersions` | Singleton/version controls and public projection |
-| 7 | `messages` | Retention, secure reads, redacted logs |
-| 8 | `research`, `posts`, `timelineEvents`, `redirects`, etc. | V1.5; only create when implementing corresponding module |
+| **9. Audience pages** | `/for/recruiters`, `/for/clients`, `/for/developers`, `/for/researchers`, `/for/visitors`. The visitor chooses; the same records are shown in a different order | **G9:** Switching is clear and reversible, with no duplicated content |
+| **10. Blog and research** | Posts, research, timeline, testimonials with consent, revision history and restore, redirects | **G10:** Publish, revise, restore and hide work without losing history |
+| **11. Integrations** | GitHub sync, search, privacy-aware analytics, monitoring | **G11:** The site still works when an outside service fails |
+| **12. Optional experiments** | 3D skills map, 3D timeline, AI assistant, richer 3D | **G12:** Each has its own ADR, budget and accessible HTML version |
 
-**Migration controls:** Backup before import; store `legacySourceId`; dry-run; approved field maps; deterministic slugs; checksum media; produce imported/skipped/failed counts; inspect representative page rendering; ensure reruns use upsert or duplicate detection; retain original sources until final approval. Do not publish incomplete migrated records automatically.
+Bengali and Arabic have no fixed phase. The decision in §16 sets when they arrive.
 
 ---
 
-## 14. Test plan and quality ownership
+## 13. Launch checklists
 
-### 14.1 Required test layers
+### 13.1 Public launch (G4)
+- [ ] The owner has confirmed all public content, dates and links.
+- [ ] Every page works on mobile, tablet and desktop, in both themes.
+- [ ] Keyboard and screen reader checks pass on the main journeys.
+- [ ] The site is complete with 3D off, reduced motion on and WebGL missing.
+- [ ] Performance results are recorded, including a real mid-range phone.
+- [ ] Metadata, sitemap, robots and 404s are correct.
+- [ ] CI passes from a clean install, with no unresolved critical or high security finding.
+- [ ] No link leads to an unfinished page.
+- [ ] Rollback has been tested.
 
-| Layer | Tool recommendation | Minimum scope |
+### 13.2 CMS launch (G8)
+- [ ] Only the owner account can read or change private data, proven by failing tests for everyone else.
+- [ ] Session, CSRF, upload, input, XSS and rate-limit tests pass.
+- [ ] Drafts never appear in pages, APIs, metadata or the sitemap.
+- [ ] Create, preview, publish, edit and archive work for every content type that has those states.
+- [ ] The contact form stores valid messages and refuses abuse.
+- [ ] Imported content matches the content files, and rerunning the import is safe.
+- [ ] A backup has been restored successfully.
+- [ ] Production secrets are separate from development and appear in no log or bundle.
+- [ ] Switching back to the previous version has been tested.
+- [ ] README, API notes and runbook are up to date.
+
+**Never launch with:** unauthorised access to admin data, a visible draft, an exposed secret, lost content, or navigation that depends on 3D.
+
+---
+
+## 14. Testing
+
+| Layer | Tool | Starts in |
 |---|---|---|
-| Static | `tsc --noEmit`, ESLint, format check | All changed TypeScript/JS files |
-| Unit | Vitest | Validators, permission helpers, publishing policies, slug normalization |
-| Integration | Vitest + isolated test MongoDB or service mocks | CRUD, indexes, sessions, concurrency, DTO projection, cache hooks |
-| E2E | Playwright | Owner journey, publishing, visitor discovery, forms, auth failure, fallback |
-| Accessibility | axe tooling + keyboard/manual | Main routes, admin forms/dialogs, fallback, reduced motion |
-| Security | Dependency scan + custom negative tests | Forged sessions, unauthorized writes, XSS, CSRF, upload tampering, rate limits |
-| Performance | Lighthouse CI + field analytics when live | Mobile hero, public routes, bundle and CWV budgets |
-| Migration | Deterministic reconciliation scripts | Count/source-to-target parity, nonduplicating reruns |
+| Lint, types, format, build | ESLint, TypeScript, Prettier, Next.js | Phase 1 |
+| Unit and component | Vitest, Testing Library | Phase 1 (running) |
+| Content script | Vitest and the check mode | Phase 2 |
+| Browser journeys | Playwright | Phase 1 smoke test, full set in Phase 4 |
+| Accessibility | axe plus manual checks | Phase 2 |
+| Performance | Lighthouse and real devices | Phase 3 |
+| Database and API | Vitest with a separate test database | Phase 5 |
+| Security | Dependency and secret scans; access tests | Phase 1 scans, access tests from Phase 5 |
 
-### 14.2 Suggested automated commands
+The TRD's `TST-*` cases still apply. In Release 1 that means TST-018, TST-019 and TST-020, plus the content comparison in TST-017. The others belong to Release 2 or later.
 
-```bash
-npm ci
-npm run lint
-npm run typecheck
-npm run test
-npm run build
-npm run test:e2e
-```
+---
 
-These are proposed scripts: define them in `package.json`, then confirm actual script names in Phase 1. Do not claim a command passed until run logs exist.
+## 15. Risks
 
-### 14.3 Critical end-to-end scenarios
+| Risk | Response |
+|---|---|
+| The two sites drift apart before the CMS is live | One editing source, a check mode, and a rerun before each release |
+| The hero is too heavy for phones | Still image first, a fixed budget, real-device testing, and launch without the scene if needed |
+| Release 2 forces page rewrites | Pages use services only; both repositories pass the same tests |
+| The CMS grows too large | Projects and media first; other types reuse the same pattern |
+| Someone other than the owner gains access | Server-side checks everywhere, tested with the wrong user |
+| Import duplicates or overwrites content | Stable IDs, dry runs, backups and conflict reports |
+| Outdated or invented content is published | Owner confirmation at G2 and G4 |
+| Two sites compete in search results | Canonical decision in `IMP-P4-08` |
 
-| Test ID | Scenario | Expected outcome |
+---
+
+## 16. Decisions for the owner
+
+| Decision | Needed by | Default until decided |
 |---|---|---|
-| E2E-001 | Anonymous user visits public projects | Only published records visible |
-| E2E-002 | Anonymous user opens admin route/API | Login/401/403; no protected data |
-| E2E-003 | Non-owner Firebase account logs in | Not authorized as owner |
-| E2E-004 | Owner logs in, refreshes and logs out | Valid session persisted appropriately and removed on logout |
-| E2E-005 | Owner creates and saves draft project | Saved draft absent from public site |
-| E2E-006 | Owner uploads valid image | Image usable only after server verification |
-| E2E-007 | Owner publishes project | Public page and lists update, cache refreshed |
-| E2E-008 | Two editors/tabs submit stale versions | Second stale mutation gets conflict, no overwrite |
-| E2E-009 | Owner archives published project | Record disappears from public discovery appropriately |
-| E2E-010 | Contact form receives spam/invalid payload | Rejected or throttled safely |
-| E2E-011 | WebGL unavailable/reduced motion active | Fully usable accessible non-3D alternative |
-| E2E-012 | Migration executed twice | No duplicate migrated records |
-| E2E-013 | Invalid slug/deleted media link | Consistent 404/fallback, no internal error leakage |
-| E2E-014 | Restore backup in isolated environment | Restoration successful and integrity verified |
+| Keep the brief's violet and cyan, or match the existing site's newer navy and yellow | `IMP-P1-08` | The brief |
+| Which 3D hero direction to build | `IMP-P3-03` | None; the scene waits, pages continue |
+| Whether Bengali and Arabic are needed before this site replaces the existing one | `IMP-P4-08` | English only; translations kept in the content files |
+| What happens to the recruiter, developer and guide pages | `IMP-P4-08` | They stay on the existing site |
+| Final address, and whether the existing site redirects | `IMP-P4-08` | Separate Vercel address, no redirect |
+| Which account plans to use for the database, login, media and email | `IMP-P5-02` | None; Phase 5 waits |
 
 ---
 
-## 15. UI implementation and performance acceptance
-
-### 15.1 Public UI
-
-- Hero: strong typography, explicit primary CTA, real HTML content, optional nonblocking 3D scene.
-- Case study: challenge, approach, stack, outcome, media gallery, GitHub/demo links, related work.
-- Content pages: consistent heading hierarchy, breadcrumbs, filtering, mobile-first controls.
-- Every page must handle loading, empty, error, success and offline/disconnected-adjacent failure states as applicable.
-
-### 15.2 Admin UX
-
-- Fast task-first dashboard; no 3D requirement inside CMS.
-- Accessible side navigation; content tables; validated editors; explicit save/publish actions.
-- Unsaved changes warning; conflict messaging; destructive action confirmation; error recovery.
-- Media picker must expose labels, size/type, upload progress and link usage before deletion.
-
-### 15.3 Performance and accessibility gate
-
-- **LCP:** ≤2.5 s p75; **INP:** ≤200 ms p75; **CLS:** ≤0.1 p75, measured with field data when sufficient traffic exists; lab tests used during prelaunch.
-- Target WCAG 2.2 AA; keyboard-only completion of core journeys, logical reading order and screen-reader labels.
-- 3D assets lazy-loaded, compressed, device-aware, optional when unsupported, and respectful of `prefers-reduced-motion`.
-- No essential text, navigation, interaction, verification or calls to action trapped in a Canvas.
-- SEO: server-rendered primary content, valid canonical URLs, robots/sitemaps, correct 404/redirect behavior.
-
----
-
-## 16. Security and operations checklist
-
-### Security must-haves
-
-- [ ] Firebase Admin server verification and explicit owner UID allowlist.
-- [ ] HttpOnly, Secure, SameSite session cookie policy documented; session fixation/revocation/expiry tested.
-- [ ] CSRF/origin protections for cookie-authenticated mutations.
-- [ ] Owner checks on every admin endpoint/service boundary; never trust UI hiding.
-- [ ] Zod server validation, rich-text sanitization, safe file type and size limits.
-- [ ] Cloudinary signing on server, signed-asset finalization verification, no client-trusted URLs.
-- [ ] Secret scanning, least-privilege service keys, sanitized logs and error responses.
-- [ ] Contact and auth rate limits; email injection and spam prevention.
-- [ ] Audit trail for writes; personally identifiable message data retention policy.
-- [ ] MongoDB and storage backups with successful restore rehearsal.
-
-### Production operations
-
-- Health/readiness endpoint appropriate to exposure risk, dashboard for logs and errors, incident ownership.
-- Feature flags or revertible deployment for 3D and new audience features.
-- Staged schema changes; backups before destructive data operations.
-- Rollback = prior deployment restoration + schema compatibility + media/data rollback plan, not just a Git revert.
-- Monthly dependency review and periodic access/secret rotation check.
-
----
-
-## 17. MVP launch acceptance criteria (hard no-go list)
-
-Launch only when **all** required items have verified evidence:
-
-1. [ ] Phase-0 approved inventory covers source content and media; migration reconciliation has no unexplained missing priority records.
-2. [ ] Owner can authenticate and manage all MVP collections; no unauthorized browser/API path permits writes.
-3. [ ] Project create, draft, preview, publish, revise, archive, upload and public display pass E2E tests.
-4. [ ] Certificates, skills, education, experience, resume, about/homepage settings and contact function from CMS without source edits.
-5. [ ] No draft or private documents exposed by public APIs, page HTML, metadata, or search indexing.
-6. [ ] Mobile, tablet and desktop navigation and core workflows pass manual UX/accessibility QA.
-7. [ ] Reduced-motion and WebGL-off visitors see usable full-content fallback.
-8. [ ] Public content server renders, metadata/sitemap/robots are correct, old critical URLs redirect as necessary.
-9. [ ] Required CI checks pass from a clean install; errors and security scans triaged.
-10. [ ] Security reviews cover UID allowlist, session lifecycle, CSRF, XSS, uploads, injection, abuse/rate limits, and secrets.
-11. [ ] CWV lab performance budget passes or release-blocking exceptions are written and approved; field monitoring enabled for postlaunch p75 measurement.
-12. [ ] Production env values verified, DNS/HTTPS correct, Cloudinary/Firebase domains configured, and monitoring operational.
-13. [ ] Database/media backup and tested recovery approach exist; rollback plan documented.
-14. [ ] Final smoke test proves live owner publish → visitor updated page and live contact form workflow.
-15. [ ] Maintainer README, API docs, runbook and deployment/migration notes are complete.
-
-**No-go examples:** any unauthorized admin write, public draft disclosure, exposed secret, data-destroying migration, broken core route, inaccessible essential navigation or irrecoverable deploy.
-
----
-
-## 18. Issue template (copy for GitHub Projects)
-
-```md
-## IMP-PX-YY — [Task name]
-Release / Phase: MVP | V1.5 | V2 / P#
-Priority: P0 | P1 | P2
-Estimate: S | M | L (split XL)
-Depends on: IMP-...
-Documents: PRD §... | TRD §... | APP_FLOW §... | UX §... | BACKEND_SCHEMA §...
-
-### Scope
-- Exactly what will be implemented
-
-### Out of scope
-- What must not change in this ticket
-
-### Technical tasks
-- [ ] ...
-
-### Acceptance criteria
-- [ ] User-visible behavior
-- [ ] Authorization and validation behavior
-- [ ] Unit/integration/E2E evidence
-- [ ] Mobile/accessibility/performance evidence where applicable
-- [ ] Migration/rollback considered
-
-### Evidence
-- Changed files:
-- Commands and results:
-- Screenshots / curl / Playwright:
-- Known issues / risks:
-- Review decision:
-```
-
----
-
-## 19. AI coding agent operating protocol
-
-### 19.1 Master prompt (use at the start of an AI development session)
+## 17. Working with an AI agent
 
 ```text
-You are a senior full-stack engineer implementing the Dynamic 3D Portfolio & Personal CMS.
-Read docs/PRD.md, docs/TRD.md, docs/APP_FLOW.md,
-docs/UI_UX_DESIGN_BRIEF.md, docs/BACKEND_SCHEMA.md, and
-docs/IMPLEMENTATION_PLAN.md before planning work.
+Read AGENTS.md, docs/IMPLEMENTATION_PLAN.md, docs/IMPLEMENTATION_STATUS.md and
+docs/ADR/0003, then the parts of the PRD, TRD, APP_FLOW, UI/UX brief and
+BACKEND_SCHEMA that the task touches.
 
-Architecture: Next.js App Router + strict TypeScript; MongoDB/Mongoose;
-Firebase Auth/Admin SDK and owner-only server sessions; Cloudinary;
-React Three Fiber progressive enhancement; Vercel deployment.
-
-Rules:
-1. Inspect the current repository and actual code before edits.
-2. Follow the approved task ID and phase. Do not skip phase gates.
-3. Keep existing working features and real content; never invent credentials,
-   biographical facts, projects, certificates, deployment status, or test outcomes.
-4. Treat PRD as product scope, TRD as engineering contract, App Flow as journey
-   contract, Backend Schema as schema refinement and UX Brief as visual contract.
-5. Resolve contradictions through an ADR; ask only when a truly blocking decision
-   cannot be determined from documentation or repository evidence.
-6. Implement small reviewable changes. Enforce server-side ownership for all
-   private APIs, validate input, and avoid secret/client data leaks.
-7. Public content must work without WebGL or reduced-motion animations.
-8. Add tests for every changed behavior, including negative/security cases.
-9. Run the required checks and report actual results. Never say 'verified' if
-   a check has not been executed.
-10. End each task with changed files, behavior, acceptance mapping, test logs,
-    residual risks, and the next eligible task. Never auto-advance phases.
-
-First action: check which phase gates are actually satisfied, select only the
-next unblocked task, and propose a concise file-level implementation plan.
+Do task [IMP-Px-yy] only.
+1. Check the real state of the code and Git before editing.
+2. Say which files will change, how you will test it, and any risk.
+3. Make the smallest complete change. Do not start CMS work before Gate G4.
+4. Never invent content, results or test output.
+5. Run the relevant checks and report exactly what passed, failed or was not run.
+6. Update docs/IMPLEMENTATION_STATUS.md with evidence and commit the change.
+7. Stop at a phase gate and ask the owner to review it.
 ```
 
-### 19.2 Reusable per-ticket prompt
-
-```text
-Implement task [IMP-PX-YY] from docs/IMPLEMENTATION_PLAN.md.
-Read all linked acceptance criteria and relevant contracts.
-Before coding: inspect related files, state assumptions, list files to change,
-and identify tests and migration risks.
-Then implement only this task with production-quality types, validation,
-authorization and UI states as applicable.
-Run relevant lint, typecheck, unit/integration/E2E/build checks.
-At the end provide:
-1) completed vs incomplete acceptance criteria;
-2) changed files and migration notes;
-3) actual commands/results;
-4) screenshots or request/response evidence as applicable;
-5) security/accessibility implications;
-6) remaining issues and rollback;
-7) whether the phase gate may now be reviewed.
-Do not mark a gate complete without evidence.
-```
-
-### 19.3 Phase-0 starter prompt
-
-```text
-Execute only Phase 0 from docs/IMPLEMENTATION_PLAN.md.
-Audit https://github.com/MSabbirHossen/MSabbirHossen.github.io
-(or the checked-out local repository) without rewriting the application.
-Create docs/AUDIT.md, docs/CONTENT_INVENTORY.csv, docs/MIGRATION.md,
-a content-to-schema map, media inventory, risk register, and any necessary ADRs.
-Cite actual source paths and record the audited Git commit.
-Do not fabricate missing content. Present the G0 checklist and stop.
-```
-
-### 19.4 Phase gate review prompt
-
-```text
-Act as an independent release reviewer for Phase [N].
-Compare merged code and real executed test outputs against gate G[N],
-the PRD/TRD/APP_FLOW/UX/BACKEND_SCHEMA contracts, and security requirements.
-Classify each criterion: PASS / FAIL / NOT TESTED / NOT APPLICABLE.
-Provide exact file/line or test-log evidence, severity-ranked findings,
-recommended fixes and an explicit GO or NO-GO verdict.
-Do not implement fixes during this review unless separately requested.
-```
+**Gate review:** compare the code and real test output with the gate. Mark each point pass, fail or not tested, give evidence, and end with go or no-go. Do not fix anything during the review.
 
 ---
 
-## 20. Risk register and mitigation
+## 18. Next steps
 
-| Risk | Severity | Mitigation | Trigger / owner action |
-|---|---|---|---|
-| Incomplete legacy content inventory | High | Phase-0 source mapping and manual owner reconciliation | Missing source record blocks migration sign-off |
-| Inconsistent PRD/TRD/schema contracts | High | ADR and contract tests before dependent work | Conflicting status/API/field name blocks task |
-| Client-side-only owner enforcement | Critical | Require server authorization on each mutation | Any unauthorized write blocks release |
-| Firebase token/cookie misuse | High | Verified session exchange, CSRF tests and explicit expiry | Failing auth tests blocks release |
-| Oversized 3D assets/mobile GPU failures | High | Dynamic loading, compressed assets, static fallback | Poor performance/fallback blocks release |
-| MongoDB free-tier/connection limits | Medium | Pooled connections, caching, capacity monitoring | Errors or saturation trigger upgrade plan |
-| Media deletion breaks public pages | High | Reference tracking and soft-delete/quarantine | Broken published media blocks release |
-| Migration duplication/overwrite | High | Deterministic IDs, dry-runs, idempotent scripts and backups | Failed reconciliation blocks cutover |
-| Analytics/privacy exposure | Medium | Minimal events, privacy disclosure, retention controls | Unapproved tracking postponed |
-| AI-generated broad changes cause regressions | High | One task/PR, evidence gates, human review | Oversized unreviewable PR rejected |
+1. `IMP-P1-07`: upgrade Next.js and the other flagged packages.
+2. `IMP-P1-08` and `IMP-P1-09`: apply the design tokens and both themes.
+3. `IMP-P1-10`, `-06`, `-11` and `-05`: finish the foundation and pass Gate G1.
+4. `IMP-P2-01`: bring in the current content.
 
----
-
-## 21. Milestones, decision points and handoff artifacts
-
-| Milestone | Phase gate | Required handoff | Decision |
-|---|---|---|---|
-| Foundation approved | G0–G1 | Audit, inventory, ADRs, build+CI reports, design tokens | Proceed to auth/DB |
-| Secure backend approved | G2 | API/auth tests, permission matrix, indexes | Proceed to CMS |
-| CMS approved | G3–G4 | Admin walkthrough, schema/API docs, E2E evidence | Proceed to public UI |
-| Public UX approved | G5 | Responsive screenshots, a11y/perf audits, fallback evidence | Proceed to migration |
-| MVP production approved | G6 | Reconciliation, security report, runbook, backups, deploy and smoke evidence | GO/NO-GO live |
-| V1.5 approved | G7–G9 | Audience tests, editorial flows, integration/analytics evidence | Maintain and iterate |
-| V2 candidate | G10 | Separate feasibility/ROI, risk assessment, experiment results | Adopt or defer |
-
-### Required closeout report for every phase
-
-```md
-# Phase N Verification Report
-- Scope delivered:
-- Task IDs closed:
-- Source commit / deployment preview:
-- API/schema changes:
-- User journeys demonstrated:
-- Tests executed and outputs:
-- Accessibility/performance/security results:
-- Migration and rollback considerations:
-- Open defects by severity:
-- Gate criteria: PASS/FAIL/NOT TESTED
-- Human GO/NO-GO approval:
-- Next authorized phase:
-```
-
----
-
-## 22. Immediate next actions
-
-1. Commit the six documents under `docs/` with consistent filenames and a `README` documentation index.
-2. Create GitHub Project columns matching the statuses in §1.3 and milestones G0–G10.
-3. Open `IMP-P0-01` through `IMP-P0-06`; start **only** with the repository/content audit.
-4. After approval of G0, initialize or migrate the Next.js application, locking compatible dependencies.
-5. Begin Phase 2 only after CI/design/foundation gate G1 is verified.
-
-**Success definition:** You can sign into a secure private admin panel, update real portfolio content without editing source code, publish it to an accessible performant public portfolio that includes selective 3D, safely migrate legacy data, and operate/restore the site reliably. Anything beyond this belongs to a later explicitly approved release.
+**Release 1 succeeds when** a visitor on any device can understand who Sabbir is, see real work and get in touch, with a 3D hero that adds to the page and never gets in the way.
