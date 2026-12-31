@@ -3,7 +3,7 @@
 **Document ID:** PORTFOLIO-STATUS-001  
 **Last Updated:** 2027-01-01  
 **Current Phase:** Phase 4 — Public launch  
-**Overall Status:** Release 1 is built and tested on `feat/public-launch`. It is not deployed yet, and the owner has not approved the gates.
+**Overall Status:** Release 1 is live at https://3d-portfolio-ten-tan.vercel.app from `feat/public-launch`. `main` is unchanged. The owner has not approved the gates yet.
 **Plan:** `docs/IMPLEMENTATION_PLAN.md` v2.0 (order changed by ADR 0003)
 
 ---
@@ -16,7 +16,7 @@
 | **1** | Finish the foundation | **Built** | Gate G1 waits for owner approval |
 | **2** | Content and public pages | **Built** | Gate G2 waits for the owner to confirm the content |
 | **3** | The 3D hero | **Built** | Still to do: measure on a real mid-range phone |
-| **4** | Public launch | **In progress** | Vercel deployment and owner approval remain |
+| **4** | Public launch | **In progress** | Live. Rollback test and owner approval remain |
 | **5** | Database, login and security | Not started | Waits for G4 and the owner's accounts |
 | **6** | Projects and media CMS | Not started | Waits for G5 |
 | **7** | Remaining CMS and contact inbox | Not started | Waits for G6 |
@@ -86,7 +86,7 @@
 | **IMP-P4-04** | Security headers and scans | **Done** | `1ffcb92` | `npm audit` 0. Pattern search of tracked files found no keys. The policy allows inline scripts, because static pages cannot carry nonces |
 | **IMP-P4-05** | Rerun the content script | **Done** | — | `content:check` passes |
 | **IMP-P4-06** | Vercel project | **Done** | — | Vercel project `3d-portfolio` follows `feat/public-launch`, not `main`. Other branches get previews, which are marked noindex |
-| **IMP-P4-07** | Production deployment and rollback test | **Not started** | — | After `IMP-P4-06` |
+| **IMP-P4-07** | Production deployment and rollback test | **Partly done** | — | Live on 2027-01-01. All 94 browser tests pass against the live address; Lighthouse mobile gives 100 in every category. Rollback not tested |
 | **IMP-P4-08** | Relationship with the existing site | **Needs the owner** | — | ADR 0004 is a proposal |
 
 ---
