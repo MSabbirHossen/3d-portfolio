@@ -15,15 +15,17 @@ async function expectStill(page: Page) {
 }
 
 test("the 3D object appears and survives a theme change", async ({ page }) => {
+  // Two scene starts. CI has no graphics card, so each can take 15 seconds.
+  test.slow();
   await page.goto("/");
   await wakeHero(page);
-  await expect(hero(page)).toHaveAttribute("data-hero-stage", "ready", { timeout: 20_000 });
+  await expect(hero(page)).toHaveAttribute("data-hero-stage", "ready", { timeout: 40_000 });
 
   await page.getByRole("button", { name: /Theme/ }).click();
   await page.getByRole("button", { name: /Theme: light/ }).click();
   // Fiber drops the old canvas's graphics context half a second after a switch.
   await page.waitForTimeout(1500);
-  await expect(hero(page)).toHaveAttribute("data-hero-stage", "ready", { timeout: 20_000 });
+  await expect(hero(page)).toHaveAttribute("data-hero-stage", "ready", { timeout: 40_000 });
   await expect(hero(page).locator("canvas")).toHaveCount(1);
 });
 
@@ -79,9 +81,10 @@ test("a browser without WebGL keeps the still image", async ({ page }) => {
 });
 
 test("a lost graphics context goes back to the still image", async ({ page }) => {
+  test.slow();
   await page.goto("/");
   await wakeHero(page);
-  await expect(hero(page)).toHaveAttribute("data-hero-stage", "ready", { timeout: 20_000 });
+  await expect(hero(page)).toHaveAttribute("data-hero-stage", "ready", { timeout: 40_000 });
   await hero(page)
     .locator("canvas")
     .evaluate((canvas) => canvas.dispatchEvent(new Event("webglcontextlost")));
@@ -90,10 +93,11 @@ test("a lost graphics context goes back to the still image", async ({ page }) =>
 });
 
 test("a screenshot that cannot load goes back to the still image", async ({ page }) => {
+  test.slow();
   await page.route(/life-os-(light|dark)\.webp/, (route) => route.abort());
   await page.goto("/");
   await wakeHero(page);
-  await expect(hero(page)).toHaveAttribute("data-hero-stage", "failed", { timeout: 20_000 });
+  await expect(hero(page)).toHaveAttribute("data-hero-stage", "failed", { timeout: 40_000 });
   await expectStill(page);
 });
 
