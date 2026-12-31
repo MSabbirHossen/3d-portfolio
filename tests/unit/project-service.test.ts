@@ -7,7 +7,11 @@ import { AppError } from "@/lib/api/errors";
 class MockProjectRepository implements IProjectRepository {
   public projects: Project[] = [];
 
-  async findMany(filter?: { status?: string; category?: string; featured?: boolean }): Promise<{ items: Project[]; total: number }> {
+  async findMany(filter?: {
+    status?: string;
+    category?: string;
+    featured?: boolean;
+  }): Promise<{ items: Project[]; total: number }> {
     let res = [...this.projects];
     if (filter?.status) {
       res = res.filter((p) => p.status === filter.status);
@@ -105,9 +109,7 @@ describe("ProjectService Domain & Publication Logic", () => {
   });
 
   it("throws 404 NOT_FOUND when a public visitor tries to view a draft project by slug", async () => {
-    await expect(service.getPublicProjectBySlug("draft-project")).rejects.toThrow(
-      AppError
-    );
+    await expect(service.getPublicProjectBySlug("draft-project")).rejects.toThrow(AppError);
     await expect(service.getPublicProjectBySlug("draft-project")).rejects.toMatchObject({
       statusCode: 404,
       code: "NOT_FOUND",
@@ -140,7 +142,7 @@ describe("ProjectService Domain & Publication Logic", () => {
         features: [],
         apiEndpoints: [],
         githubUrl: "https://github.com/example/dup",
-      })
+      }),
     ).rejects.toMatchObject({
       statusCode: 409,
       code: "CONFLICT",
