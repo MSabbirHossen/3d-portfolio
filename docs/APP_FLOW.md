@@ -593,6 +593,8 @@ Desktop: stable sidebar and wide content canvas, keyboard shortcuts only as enha
 
 ## 23. Phased implementation roadmap and AI agent handoff
 
+> **Order changed (2027-01-01):** the public site and 3D hero now launch before the CMS. The phase numbers below use the old order. ADR 0003 maps them to the current ones, and `docs/IMPLEMENTATION_PLAN.md` sets the order and release of all work.
+
 | Phase | Scope and flow coverage | Deliverable | Hard completion gate |
 |---|---|---|---|
 | 0 | Existing portfolio audit; FLOW-MIG-001 inventory | `docs/AUDIT.md`, data/asset matrix, redirects | Sources actually inspected; no invented records |

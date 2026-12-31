@@ -468,6 +468,8 @@ Each material deviation should record: decision ID, user problem, alternatives, 
 
 ## 19. Phased design delivery roadmap
 
+> **Order changed (2027-01-01):** the public site and 3D hero now launch before the CMS. The phase numbers below use the old order. ADR 0003 maps them to the current ones, and `docs/IMPLEMENTATION_PLAN.md` sets the order and release of all work.
+
 | Design phase | Maps to engineering phase | Deliverables | Exit gate |
 |---|---|---|---|
 | D0 — Audit | P0 | Existing portfolio screenshot/content inventory, IA, content gaps | No migration-critical page/content omitted |

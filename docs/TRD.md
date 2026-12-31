@@ -61,6 +61,8 @@ Targets are engineering acceptance goals, not achieved performance claims. Estab
 
 ## 2. Scope, phases and dependencies
 
+> **Order changed (2027-01-01):** the public site and 3D hero now launch before the CMS. The phase numbers below use the old order. ADR 0003 maps them to the current ones, and `docs/IMPLEMENTATION_PLAN.md` sets the order and release of all work.
+
 | Area | MVP P0 | V1.5 P1 | V2 P2 |
 |---|---|---|---|
 | Public | Home, About, Projects, Project detail, Skills, Experience, Education, Certifications/detail, Resume, Contact, Privacy | Audience routes, Blog, Research, Timeline, Achievements, Uses/Now/Links | Optional guestbook, further immersive navigation |
@@ -828,6 +830,8 @@ Inventory React/Vite content and assets
 ---
 
 ## 20. Detailed phased implementation roadmap and hard gates
+
+> **Order changed (2027-01-01):** the public site and 3D hero now launch before the CMS. The phase numbers below use the old order. ADR 0003 maps them to the current ones, and `docs/IMPLEMENTATION_PLAN.md` sets the order and release of all work.
 
 ### Phase 0 — Audit and migration inventory (MUST first)
 

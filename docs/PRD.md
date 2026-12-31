@@ -40,6 +40,8 @@ Build a distinctive yet accessible portfolio and single-owner content management
 | General visitor | Discover professional story | Hero, highlights, timeline | Navigation remains intuitive on mobile |
 
 ### 1.3 Scope priorities
+> **Order changed (2027-01-01):** the public site and 3D hero now launch before the CMS. The phase numbers below use the old order. ADR 0003 maps them to the current ones, and `docs/IMPLEMENTATION_PLAN.md` sets the order and release of all work.
+
 - **P0 / MVP:** Authentication; content models; core CMS CRUD and publishing; media uploads; public homepage/about/projects/project detail/skills/education/certifications/experience/contact/resume; migrations; SEO; analytics basics; production security and testing; modest progressive 3D hero.
 - **P1 / V1.5:** Audience selector and audience landing pages; richer case studies; blog; research; timeline; testimonials; revisions; GitHub integration; dynamic navigation and settings; advanced analytics and search.
 - **P2 / V2:** AI portfolio assistant grounded in approved content; multilingual UI; advanced 3D experiences; scheduled publishing; advanced resume variants; collaboration/calendar integrations.
@@ -458,6 +460,8 @@ Current React/Vite portfolio is the **source inventory**, not an assumed schema.
 ---
 
 ## 10. Delivery roadmap with hard gates
+
+> **Order changed (2027-01-01):** the public site and 3D hero now launch before the CMS. The phase numbers below use the old order. ADR 0003 maps them to the current ones, and `docs/IMPLEMENTATION_PLAN.md` sets the order and release of all work.
 
 Each phase ends with an implementation walkthrough, automated test output, build verification, security review for affected surfaces, screenshots, migration/runbook updates and **explicit human approval** before proceeding. Parallel feature work may occur only on independent areas after contracts are fixed.
 

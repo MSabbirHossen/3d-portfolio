@@ -32,7 +32,7 @@ If documents conflict, stop the conflicting part, explain exact sections/impacts
 - Cloudinary for authorized media assets; keep provider secrets server-side.
 - Versioned `/api/v1` endpoints, consistent errors, published-only public reads and protected admin writes.
 - Vercel deployments and GitHub Actions CI; follow dependency versions actually compatible with the repository.
-- Release sequence: **MVP phases 0–6**, **V1.5 phases 7–9**, **V2 phase 10**. Do not pull optional features into MVP without explicit scope approval.
+- Release sequence (ADR 0003): **Release 1, public site and 3D hero: phases 0–4**; **Release 2, CMS: phases 5–8**; **Release 3, growth: phases 9–12**. Do not start CMS, database or login work before Gate G4, and do not pull later features forward without explicit scope approval.
 
 ## 3. Required execution loop — for EVERY small change
 

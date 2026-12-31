@@ -12,6 +12,8 @@
 
 ## 1. Migration Objectives & Principles
 
+> **Order changed (2027-01-01):** the public site and 3D hero now launch before the CMS. The phase numbers below use the old order. ADR 0003 maps them to the current ones, and `docs/IMPLEMENTATION_PLAN.md` sets the order and release of all work.
+
 1. **Preserve Authentic Data:** Maintain original names, dates, links, credentials, and achievements from the legacy repository (`MSabbirHossen.github.io` commit `db32ec579b7af695ee785ed38f2c23541ae8e2ab`).
 2. **Never Fabricate Content:** Where data is commented out or missing (e.g., credentials without links or projects without live demos), import with status `draft`.
 3. **Idempotence:** Migration scripts (to run in Phase 6) must be safely repeatable without duplicating records, using unique natural keys (`slug`, `credentialId`, `name`).

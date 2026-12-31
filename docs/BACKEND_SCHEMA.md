@@ -709,6 +709,8 @@ Uniqueness and partial filters are defined in §6. Do not paste the index map di
 
 ## 16. Schema-first implementation roadmap for AI development
 
+> **Order changed (2027-01-01):** the public site and 3D hero now launch before the CMS. The phase numbers below use the old order. ADR 0003 maps them to the current ones, and `docs/IMPLEMENTATION_PLAN.md` sets the order and release of all work.
+
 | Phase | Deliverables | Gate |
 |---|---|---|
 | 0 — Audit | Inspect actual Vite portfolio data and assets; produce source→target mapping and discrepancies | inventory reviewed; no fabricated content |
