@@ -73,8 +73,9 @@ export function HeroVisual({ screenshots }: { screenshots: { light: string; dark
     };
     // Phones have less power, so there 3D also waits for the first scroll or tap.
     const isTouch = window.matchMedia("(pointer: coarse)").matches;
+    const canBegin = isTouch ? window.scrollY > 0 : document.readyState === "complete";
     const signals = isTouch ? ["scroll", "pointerdown"] : ["load"];
-    if (!isTouch && document.readyState === "complete") begin();
+    if (canBegin) begin();
     else signals.forEach((name) => window.addEventListener(name, begin, { once: true }));
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
