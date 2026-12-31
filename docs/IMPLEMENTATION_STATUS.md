@@ -85,7 +85,7 @@
 | **IMP-P4-03** | Performance and SEO | **Done** | — | Below |
 | **IMP-P4-04** | Security headers and scans | **Done** | `1ffcb92` | `npm audit` 0. Pattern search of tracked files found no keys. The policy allows inline scripts, because static pages cannot carry nonces |
 | **IMP-P4-05** | Rerun the content script | **Done** | — | `content:check` passes |
-| **IMP-P4-06** | Vercel preview | **Not started** | — | Project import is next |
+| **IMP-P4-06** | Vercel project | **Done** | — | Vercel project `3d-portfolio` follows `feat/public-launch`, not `main`. Other branches get previews, which are marked noindex |
 | **IMP-P4-07** | Production deployment and rollback test | **Not started** | — | After `IMP-P4-06` |
 | **IMP-P4-08** | Relationship with the existing site | **Needs the owner** | — | ADR 0004 is a proposal |
 
