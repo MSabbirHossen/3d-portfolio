@@ -4,7 +4,7 @@ import { projectFilterSchema } from "@/features/projects/schemas";
 import { apiError, apiSuccess } from "@/lib/api/response";
 
 /**
- * GET /api/v1/projects
+ * GET /api/v1/public/projects
  * Public endpoint: returns paginated published projects.
  */
 export async function GET(request: NextRequest) {
