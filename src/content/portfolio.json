@@ -1,0 +1,2014 @@
+{
+  "source": {
+    "repository": "https://github.com/MSabbirHossen/MSabbirHossen.github.io",
+    "commit": "065ac632acaf89ca9ade1a7e34fe24732e59c5ab"
+  },
+  "profile": {
+    "name": "Md. Sabbir Hossen",
+    "title": "Junior MERN Stack Developer",
+    "mission": "Computer Science student at the Islamic University of Madinah who builds full-stack web apps with React, TypeScript, Node.js, Express and MongoDB.",
+    "journey": "I started with HTML and CSS, then moved into JavaScript and interactive front-end work as my curiosity about the web grew. That path led me into the MERN stack, where I now build full-stack applications with React, Node.js, Express.js, MongoDB, and Firebase. I am also learning AI integration, cybersecurity, OSINT and secure coding.",
+    "location": "Madinah, Saudi Arabia",
+    "availability": "Available for new opportunities",
+    "availableFor": [
+      "Remote Roles",
+      "Internships",
+      "Junior Full-Stack Opportunities"
+    ],
+    "email": "mshossen724@gmail.com",
+    "whatsappUrl": "https://wa.me/8801773511874",
+    "whatsappNumber": "+8801773511874",
+    "resumeUrl": "/resume/Md_Sabbir_Hossen_Resume.pdf",
+    "languages": [
+      {
+        "name": "Bengali",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": "Fluent"
+      },
+      {
+        "name": "Arabic",
+        "level": "Conversational"
+      },
+      {
+        "name": "Urdu",
+        "level": "Conversational"
+      },
+      {
+        "name": "Hindi",
+        "level": "Conversational"
+      }
+    ],
+    "values": [
+      {
+        "title": "Faith",
+        "description": "Guiding decisions and building tools that bring positive value."
+      },
+      {
+        "title": "Continuous Learning",
+        "description": "Every day is an opportunity to learn new things and expand skills."
+      },
+      {
+        "title": "Problem Solving",
+        "description": "Solving real-world problems with structured code and clean solutions."
+      },
+      {
+        "title": "Professionalism",
+        "description": "Finishing what I start and respecting deadlines."
+      },
+      {
+        "title": "Empowering Others",
+        "description": "Helping the Ummah by building open-source and educational tools."
+      }
+    ],
+    "vision": [
+      "Build MERN applications that people use.",
+      "Grow into secure development work with a stronger understanding of cybersecurity practices.",
+      "Contribute to open-source and educational tools that create practical value.",
+      "Continue learning modern technologies with a long-term goal of launching my own software company."
+    ]
+  },
+  "channels": [
+    {
+      "name": "Email",
+      "handle": "mshossen724@gmail.com",
+      "href": "mailto:mshossen724@gmail.com"
+    },
+    {
+      "name": "LinkedIn",
+      "handle": "in/sabb1rhossen",
+      "href": "https://www.linkedin.com/in/sabb1rhossen/"
+    },
+    {
+      "name": "GitHub",
+      "handle": "MSabbirHossen",
+      "href": "https://github.com/MSabbirHossen"
+    },
+    {
+      "name": "Telegram",
+      "handle": "@sabb1rhossen",
+      "href": "https://t.me/sabb1rhossen"
+    },
+    {
+      "name": "YouTube",
+      "handle": "@sabb1rhossen",
+      "href": "https://youtube.com/@sabb1rhossen"
+    },
+    {
+      "name": "Facebook",
+      "handle": "sabb1rhossen",
+      "href": "https://web.facebook.com/sabb1rhossen/"
+    },
+    {
+      "name": "Discord",
+      "handle": "sabb1rhossen",
+      "href": "https://discord.com/users/1330872545330860154"
+    }
+  ],
+  "projects": [
+    {
+      "slug": "report-bd",
+      "title": "BPS Report",
+      "category": "Full-Stack Monorepo & Mentorship Platform",
+      "summary": "Students log their day and mentors review it, in Bengali, English and Arabic.",
+      "build": "TypeScript, React 19, Express and MongoDB, with 169 automated tests. Two people can work on one report without overwriting each other.",
+      "highlights": [
+        "Fill in one day at a time on a phone, or the whole month in a table on a computer.",
+        "Mentors review each month and leave advice in a thread.",
+        "Print the month as an A4 report with signature lines.",
+        "Android and iPhone apps are built, but not released yet."
+      ],
+      "description": "A mobile-first personal reporting and mentorship platform built as an npm workspace monorepo with TypeScript, Node.js/Express, MongoDB Atlas, React 19, and Firebase Authentication. Engineered for structured self-discipline and institutional mentorship, BPS Report enables students to record daily spiritual, academic, and personal metrics, define monthly plans with dedicated A4 printable layouts, and submit immutable monthly outcome snapshots. The platform features strict role-based access control (RBAC), atomic supervisor review concurrency with optimistic revision locking, two-way threaded advice conversations, idempotent notification dispatching, an administrative audit log explorer with recursive metadata sanitization, dynamic user typography scaling, and complete trilingual internationalization (Bengali, English, Arabic RTL).",
+      "role": "Solo Full-Stack Developer",
+      "period": "2026, 4 weeks",
+      "stage": "in-progress",
+      "status": "published",
+      "featured": true,
+      "featuredOrder": 1,
+      "technologies": [
+        "TypeScript",
+        "React 19",
+        "Node.js",
+        "Express",
+        "MongoDB Driver",
+        "Firebase Auth",
+        "Tailwind CSS",
+        "Vite",
+        "React Router 7",
+        "Capacitor",
+        "Docker",
+        "Vercel",
+        "Zod Validation",
+        "TanStack Query",
+        "Node Test Runner",
+        "Lucide Icons",
+        "Calendar & i18n"
+      ],
+      "architecture": [
+        "npm workspaces monorepo separating concerns into shared domain packages (@reportbd/shared), an Express 4 REST API (apps/api), and a Vite React 19 SPA (apps/web)",
+        "Shared calculation engine with deterministic formulas for variable calendar months, leap years, and explicit discrimination between missing inputs and legitimate numeric zeros",
+        "Optimistic concurrency control across daily entries, monthly plans, and supervisor reviews using incremental revision counters to prevent stale write collisions (HTTP 409)",
+        "Zero-trust authentication pipeline with Firebase Admin SDK token verification, strict rejection of mock/unverified fallbacks in production, and active organization membership gating",
+        "Role-Based Access Control (RBAC) supporting 4 system roles and 7 membership tiers with server-evaluated permissions array and synchronized client-side gates",
+        "Atomic conditional review state transitions ({ _id, orgId, status: { $in: ['submitted', 'in_review'] }, revision }) eliminating supervisor review race conditions",
+        "Idempotent in-app notification engine with compound unique partial indexing on (orgId, recipientId, idempotencyKey) preventing duplicate alert dispatches",
+        "Immutable administrative audit logging with server-side recursive metadata sanitization (depth <= 6) scrubbing passwords, tokens, API keys, and authorization headers",
+        "Trilingual internationalization (i18n) engine for Bengali, English, and Arabic with automatic LTR/RTL document direction and native numeral conversion",
+        "Accessible design system with CSS custom variable typography scaling (1.0x, 1.15x, 1.30x), Bangladesh and Saudi heritage color palette, and dedicated A4 print formatting"
+      ],
+      "challenges": [
+        "Preventing race conditions and concurrent write collisions when supervisors review reports or students modify daily entries simultaneously, resolved by implementing optimistic concurrency control using revision counters on daily reports and atomic conditional MongoDB queries ({ _id, orgId, status: { $in: ['submitted', 'in_review'] }, revision }) on reviews, returning HTTP 409 Conflict with server-state reload cues",
+        "Ensuring monthly calculations remain mathematically sound across variable calendar lengths (28, 29, 30, 31 days), leap years, and preserving the critical semantic distinction between unrecorded (null) and explicit zero (0) values, solved by engineering a standalone calculation engine in @reportbd/shared with deterministic formulas for sum, active days count, answered-day averages, and full calendar month averages",
+        "Freezing report snapshots upon submission while allowing students to continue logging or correcting subsequent daily data without corrupting historical reviews, designed via a snapshot architecture where submission captures frozen aggregates into the outcome document while subsequent daily modifications mark isStale: true with timestamps and reasons without overwriting the frozen snapshot",
+        "Securing administrative audit trails against accidental credential leaks in logged payloads, accomplished by implementing an automated recursive sanitization algorithm in the audit service bounded to depth 6, truncating strings exceeding 256 characters and stripping passwords, bearer tokens, API keys, and authorization headers before persistence",
+        "Delivering a culturally respectful, accessible interface supporting English, Bengali, and Arabic without layout shifts or text overflow regressions, resolved through a zero-dependency i18n and bidirectional layout system switching document direction (dir=\"rtl\" for Arabic) and converting numerals, coupled with user-selectable typography scaling (1.0x to 1.30x) mapped to CSS custom variables"
+      ],
+      "lessonsLearned": [
+        "Separating mathematical derivations and validation schemas into a shared workspace package (@reportbd/shared) guarantees complete parity between client form inputs and server-side calculations, eliminating logic drift",
+        "For reporting and mentorship workflows, optimistic revision locking with explicit HTTP 409 conflict responses is far superior to silent last-write-wins overwrites, preserving data integrity in multi-device usage",
+        "Audit trails cannot rely on caller discretion; security-sensitive payload redaction must be enforced recursively at the service boundary before database insertion",
+        "Relying on zero-dependency native tooling (such as the Node.js Test Runner) yields dramatically faster CI pipelines and test execution without version drift or framework lock-in"
+      ],
+      "futureImprovements": [
+        "Release the Android and iPhone apps, which are built with Capacitor and have run in a simulator and an emulator so far",
+        "Support more than one organisation: the data model allows it, but everyone belongs to one today",
+        "Transition sliding-window rate limiters from in-memory Node.js process storage to a distributed external cache (Redis) or edge rate limiting for horizontal multi-replica scalability",
+        "Implement a mandatory first-login step-by-step onboarding wizard to guide newly invited users through profile completion and initial template selection",
+        "Execute manual physical paper printout testing and cross-device browser exploratory testing as outlined in docs/BETA_UAT_CHECKLIST.md",
+        "Introduce exportable PDF report generation via server-side headless Chromium to complement the existing client-side CSS @page print stylesheet"
+      ],
+      "features": [
+        "Android and iPhone apps: The same screens inside a native app built with Capacitor, with native Google sign-in, printing and sharing. Not released yet",
+        "Dual-View Daily Reporting: Responsive single-day input form optimized for touch screens and desktop monthly table grid with hours-plus-minutes duration helpers",
+        "Optimistic Revision Locking: Rejects stale daily updates with HTTP 409 Conflict and records prior entry states in an immutable dailyReportRevisions collection",
+        "Date-Restricted Confirmation: Routine confirmation (রিপোর্ট সংরক্ষণ) is strictly restricted to editing on the current date in Asia/Dhaka timezone to safeguard reporting integrity",
+        "Daily Performance Summary: Instant daily computation of study hours, book pages read, organizational minutes, and rest time with side-by-side comparison against yesterday",
+        "Monthly Planning & Goal Setting: Structured target setting against organization metric templates with one-click sharing transitions from draft to supervisor view",
+        "Dedicated A4 Printable Reports (PLAN-04): Portrait @page stylesheet with metadata headers, target tables, notes, supervisor advice logs, dual official signature blocks, and .no-print control stripping",
+        "Deterministic Monthly Aggregations: Canonical derivation formulas in @reportbd/shared handling 28–31 calendar day variations, leap years, and missing vs zero discrimination",
+        "Immutable Submission Snapshots: Freezes daily metrics, summary totals, and report counts upon submission, flagging subsequent daily alterations as stale while preserving the frozen record",
+        "Supervisor Review & KPI Dashboard: Assigned student scoping, review queue filtering, and atomic acknowledgment or return-for-correction decisions",
+        "Two-Way Threaded Mentorship Advice: Scoped message threads between assigned supervisors and students with chronological replies and unread tracking",
+        "Role-Based Access Control: 4 system roles (student, supervisor, org_admin, platform_admin) and 7 membership tiers with server-calculated permissions and client permission gates",
+        "Cryptographic Organization Invitations: Time-limited, expiring invitation tokens with public inspection, role auto-provisioning, and rate-limited acceptance",
+        "Administrative Audit Log Explorer (ADMIN-07): Organization-isolated audit query UI with date, actor, action, and entity filters, modal inspections, and recursive metadata sanitization",
+        "Idempotent Notification Engine: Automated submission and review alerts with compound unique index deduplication and real-time unread badge counts",
+        "Trilingual & Bidirectional Support: 100% key parity across Bengali, English, and Arabic with dynamic document direction switching and localized numerals",
+        "Dynamic Typography Scaling: Centralized CSS font-scaling modes (standard 1.0x, large 1.15x, extra-large 1.30x) paired with a cultural heritage color system"
+      ],
+      "apiEndpoints": [
+        "GET /api/v1/me - Fetch authenticated user profile, active memberships, and server-evaluated permissions",
+        "PATCH /api/v1/me - Update user profile information and academic contact metadata",
+        "GET /api/v1/daily-reports - Query daily reports for a given month or date range",
+        "GET /api/v1/daily-reports/:date - Retrieve specific daily report entry with revision metadata",
+        "PUT /api/v1/daily-reports/:date - Save daily report with optimistic revision locking and date-restricted confirmation",
+        "GET /api/v1/monthly-plans/:month - Fetch monthly target goals for a specific calendar month",
+        "PUT /api/v1/monthly-plans/:month - Save or update monthly targets with optimistic concurrency checks",
+        "POST /api/v1/monthly-plans/:month/share - Transition monthly plan from draft to shared supervisor visibility",
+        "GET /api/v1/monthly-outcomes/:month - Retrieve derived monthly aggregates, manual adjustments, and snapshot status",
+        "PUT /api/v1/monthly-outcomes/:month - Save manual monthly outcome adjustments and qualitative reflections",
+        "POST /api/v1/monthly-outcomes/:month/submit - Freeze immutable monthly outcome snapshot and submit for review",
+        "GET /api/v1/supervisor/students - List assigned students under supervisor mentorship",
+        "GET /api/v1/supervisor/dashboard - Retrieve supervisor dashboard KPI metrics and review queue counts",
+        "GET /api/v1/supervisor/reports/:outcomeId - Fetch student outcome details, target comparisons, and historical advice",
+        "POST /api/v1/supervisor/reports/:outcomeId/review - Atomically submit review decision with optimistic revision locking",
+        "GET /api/v1/advice - Query threaded mentorship advice conversations",
+        "POST /api/v1/supervisor/advice - Create new mentorship advice thread for an assigned student",
+        "POST /api/v1/advice/:id/reply - Post a reply to an existing advice thread",
+        "GET /api/v1/notifications - Retrieve paginated user notifications with unread counts",
+        "PATCH /api/v1/notifications/:id/read - Mark a specific notification as read",
+        "POST /api/v1/notifications/read-all - Mark all received notifications as read",
+        "POST /api/v1/invitations - Issue cryptographic, expiring organization invitation token (admin only)",
+        "GET /api/v1/invitations/:token - Publicly inspect invitation details and organization metadata",
+        "POST /api/v1/invitations/:token/accept - Accept organization invitation and provision member roles",
+        "GET /api/v1/organization/audit-events - Query immutable administrative audit trail with tenant isolation and metadata redaction"
+      ],
+      "githubUrl": "https://github.com/MSabbirHossen/personalreport",
+      "liveUrl": "https://personalreport-iota.vercel.app/",
+      "images": {
+        "alt": "BPS Report home screen: a green dashboard with a monthly calendar and progress bars",
+        "light": {
+          "small": "/screenshots/themed/reportbd-light-800.webp",
+          "large": "/screenshots/themed/reportbd-light.webp"
+        },
+        "dark": {
+          "small": "/screenshots/themed/reportbd-dark-800.webp",
+          "large": "/screenshots/themed/reportbd-dark.webp"
+        },
+        "share": "/screenshots/themed/reportbd-share.jpg"
+      },
+      "translations": {
+        "ar": {
+          "category": "منصة متابعة وإرشاد متكاملة (Monorepo)",
+          "status": "قيد التطوير",
+          "summary": "منصة تقارير وإرشاد مصمَّمة للجوال أولًا، مبنية كمستودع TypeScript موحّد (monorepo)، مع مسارات مراجعة للمشرفين ودعم كامل لثلاث لغات (البنغالية والإنجليزية والعربية من اليمين إلى اليسار).",
+          "recruiterHighlights": [
+            "تزامن ذرّي لمراجعات المشرفين مع قفل تفاؤلي للمراجعات (optimistic locking)",
+            "بيئة اختبار أصلية في Node.js تضم 169 اختبار وحدة وتكامل آليًا"
+          ]
+        },
+        "bn": {
+          "category": "ফুল-স্ট্যাক মনোরেপো ও মেন্টরশিপ প্ল্যাটফর্ম",
+          "status": "চলমান",
+          "summary": "TypeScript মনোরেপো হিসেবে তৈরি একটি মোবাইল-ফার্স্ট রিপোর্টিং ও মেন্টরশিপ প্ল্যাটফর্ম, যাতে আছে সুপারভাইজার রিভিউ ওয়ার্কফ্লো এবং পূর্ণ তিন-ভাষার i18n (বাংলা, ইংরেজি, আরবি RTL)।",
+          "recruiterHighlights": [
+            "অপটিমিস্টিক রিভিশন লকিংসহ অ্যাটমিক সুপারভাইজার রিভিউ কনকারেন্সি",
+            "১৬৯টি স্বয়ংক্রিয় ইউনিট ও ইন্টিগ্রেশন টেস্টসহ নেটিভ Node.js টেস্ট হারনেস"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "eta-digital-education-platform",
+      "title": "ETA",
+      "category": "Full-Stack EdTech Monorepo",
+      "summary": "Courses, exams and grades for a training academy.",
+      "build": "Next.js 16, Express and MongoDB in one Turborepo. Exam results are decided on the server, not in the browser.",
+      "highlights": [
+        "Exams are timed and marked on the server, and the answers never reach the browser.",
+        "Teachers publish grades, and guardians can follow their students.",
+        "Students and guardians can use it in English, Bengali or Arabic."
+      ],
+      "description": "An academic and training platform covering curriculum planning, interactive examinations with server-authoritative integrity, live attendance tracking, GPA gradebook publishing, guardian monitoring, tuition billing, public, student and guardian pages in English, Bengali and Arabic (RTL), offline-first PWA, and an educational AI assistant (\"Ask ETA\") in one Turborepo monorepo.",
+      "role": "Solo Full-Stack Developer",
+      "period": "2026, 4 weeks",
+      "stage": "completed",
+      "status": "published",
+      "featured": true,
+      "featuredOrder": 2,
+      "technologies": [
+        "TypeScript",
+        "Next.js 16",
+        "React 19",
+        "Node.js",
+        "Express",
+        "MongoDB Atlas",
+        "Firebase Auth",
+        "Tailwind CSS v4",
+        "Turborepo",
+        "Vercel",
+        "OpenAI (RAG)"
+      ],
+      "architecture": [
+        "Turborepo + pnpm monorepo segregating applications (apps/web, apps/api) and shared packages (@eta/types, @eta/config, @eta/validation, @eta/utils)",
+        "Next.js 16 App Router with React 19, server-side rendering, streaming hydration, and bidirectional (LTR/RTL) design token system",
+        "Modular Express 4 REST API architecture with centralized error envelopes, Helmet security headers, Winston logging, and sliding-window rate limiting",
+        "MongoDB Atlas document store utilizing Mongoose 9 compound indexing, cascade protection, and soft-delete retention",
+        "Firebase Authentication layer with zero-trust token verification via Firebase Admin SDK and automated role-based user onboarding",
+        "Server-authoritative assessment engine with anti-cheat question serialization, tamper-proof countdown timers, and randomized option stability",
+        "Context-bounded Educational AI assistant (\"Ask ETA\") using cosine vector retrieval, strict curriculum chunk bounds, and prompt safety guardrails",
+        "Offline-first Progressive Web App (PWA) with Service Worker precaching, background synchronization, and offline fallback routing"
+      ],
+      "challenges": [
+        "Establishing strict assessment integrity in a web client, resolved by implementing server-authoritative timer expiry (min(now + duration, closesAt)) and stripping answer keys server-side before serializing student payloads",
+        "Preventing cross-origin and SSR runtime crashes on serverless hosting (Vercel), solved by normalizing CORS origins across trailing slash variations and fail-soft Firebase client initialization during Next.js SSR",
+        "Supporting seamless bidirectional Arabic (RTL) and English (LTR) localization without UI layout regressions, accomplished through logical CSS properties and dynamic document direction switching",
+        "Grounding educational AI outputs to prevent hallucinations and cheating during active exams, solved via retrieval-context bounding and hard assessment attempt lockouts"
+      ],
+      "lessonsLearned": [
+        "Enforcing shared TypeScript types and Zod validation schemas across a Turborepo monorepo eliminates API payload discrepancies between frontend and backend",
+        "Isolating serverless function environments requires defensive SSR module loading, especially for client SDKs that rely on browser globals or environment secrets",
+        "Academic software demands immutable audit logging for sensitive operations (grading, role escalation) to satisfy institutional compliance and accreditation standards"
+      ],
+      "futureImprovements": [
+        "Transition in-memory vector cosine similarity to native MongoDB Atlas Vector Search ($vectorSearch) for 50,000+ curriculum chunks",
+        "Introduce WebRTC-powered virtual live classroom streaming with breakout rooms and whiteboard collaboration",
+        "Implement LTI 1.3 (Learning Tools Interoperability) protocol for plug-and-play LMS integration with Canvas, Moodle, and Blackboard",
+        "Expand guardian engagement with automated WhatsApp and SMS notification dispatchers for urgent attendance warnings"
+      ],
+      "features": [
+        "Complete Academic Hierarchy: Modular administration of Programs, Courses, Cohort Batches, Subjects, and Prerequisite Modules",
+        "Server-Authoritative Assessments: Anti-cheat question serialization (server strips answers/rubrics), synchronized timers, and instant objective grading",
+        "Comprehensive Gradebook Engine: Weighted GPA evaluations, percentage scoring, audit trails, and cryptographic grade publishing locks",
+        "Live Attendance Tracking: Real-time roll-call recording (Present, Absent, Late, Excused) with automated absence threshold alerts",
+        "Admissions Lifecycle: Public applicant registration, document uploads, review workflows, and automated cohort enrollment provisioning",
+        "Guardian & Family Engagement: Multi-ward oversight, real-time academic tracking, attendance reporting, and direct instructor messaging",
+        "Public CMS & Course Catalog: Dynamic marketing pages, course syllabus discovery, public application forms, and technical blog",
+        "Digital Certificate Verification: Cryptographically verifiable graduation credentials accessible at /certificate/verify/[code]",
+        "Tuition & Fee Billing: Multi-term invoice tracking, installment schedules, and payment receipt generation",
+        "Three languages (i18n): Public, student and guardian pages in English, Bengali and Arabic, with right-to-left layout for Arabic; teacher and office pages in English with localized dates, cookie persistence, and logical CSS properties",
+        "\"Ask ETA\" Educational AI: Grounded RAG study assistant, automated teacher quiz generator, and advisory rubric feedback assistant",
+        "Write-Only Immutable Audit Log: Tamper-evident logging of all grade changes, role escalations, and administrative decisions"
+      ],
+      "apiEndpoints": [
+        "GET /api/v1/courses - List academic course catalog with curriculum metadata",
+        "POST /api/v1/enrollments - Register students into cohort batches with capacity validation",
+        "POST /api/v1/quizzes/:id/attempts/start - Initialize assessment with server-authoritative timer",
+        "POST /api/v1/gradebook/:batchId/publish - Lock and publish cohort gradebook to student records",
+        "GET /api/v1/certificates/verify/:code - Publicly verify digital graduation credentials",
+        "POST /api/v1/ai/chat - Context-bounded educational RAG assistant for lessons",
+        "GET /api/v1/audit-logs - Query immutable administrative and security audit trail"
+      ],
+      "githubUrl": "https://github.com/MSabbirHossen/ETA",
+      "liveUrl": "https://eta-web-omega.vercel.app/",
+      "images": {
+        "alt": "ETA landing page: a blue banner reading Learn a skill you can use",
+        "light": {
+          "small": "/screenshots/themed/eta-light-800.webp",
+          "large": "/screenshots/themed/eta-light.webp"
+        },
+        "dark": {
+          "small": "/screenshots/themed/eta-dark-800.webp",
+          "large": "/screenshots/themed/eta-dark.webp"
+        },
+        "share": "/screenshots/themed/eta-share.jpg"
+      },
+      "translations": {
+        "ar": {
+          "category": "منصة تعليمية متكاملة (Monorepo)",
+          "status": "مكتمل",
+          "summary": "منصة أكاديمية ضمن مستودع Turborepo موحّد: تخطيط المناهج، واختبارات تُدار من الخادم، ونشر المعدلات التراكمية، ومتابعة أولياء الأمور، وصفحات بالإنجليزية والبنغالية والعربية (من اليمين إلى اليسار).",
+          "recruiterHighlights": [
+            "منصة اختبارات مضادة للغش تُدار بالكامل من الخادم",
+            "دفتر درجات بمعدل تراكمي موزون مع أقفال نشر مشفّرة"
+          ]
+        },
+        "bn": {
+          "category": "ফুল-স্ট্যাক এডটেক মনোরেপো",
+          "status": "সম্পন্ন",
+          "summary": "Turborepo মনোরেপোতে একটি একাডেমিক প্ল্যাটফর্ম: কারিকুলাম পরিকল্পনা, সার্ভার-নিয়ন্ত্রিত পরীক্ষা, GPA প্রকাশ, অভিভাবক মনিটরিং এবং ইংরেজি, বাংলা ও আরবি (RTL) পাতা।",
+          "recruiterHighlights": [
+            "সার্ভার-নিয়ন্ত্রিত অ্যান্টি-চিটিং পরীক্ষা প্ল্যাটফর্ম",
+            "ক্রিপ্টোগ্রাফিক প্রকাশনা লকসহ ওয়েটেড GPA গ্রেডবুক"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "life-os",
+      "title": "Life OS",
+      "category": "Full-Stack Personal Productivity System",
+      "summary": "Prayer, money, habits and study on one daily screen.",
+      "build": "React, Node.js, Express and MongoDB. The Android test app is built from the same code as the website.",
+      "highlights": [
+        "Ten trackers feed one daily screen, from prayer and habits to money and study.",
+        "Plans your workouts and meals each week, and estimates a meal from a photo.",
+        "Download everything you saved as a JSON file in one click."
+      ],
+      "description": "Life OS is a personal dashboard for journaling, finance, habits, fitness, goals, Islamic tracking, study and reports. It plans each week of workouts and meals, estimates the nutrition of a meal from a photo, and runs on the web and as an Android test app.",
+      "role": "Solo Developer",
+      "period": "2026",
+      "stage": "completed",
+      "status": "published",
+      "featured": true,
+      "featuredOrder": 3,
+      "technologies": [
+        "React 19",
+        "Vite",
+        "Tailwind CSS",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Mongoose",
+        "JWT",
+        "bcrypt",
+        "Recharts",
+        "Lucide React",
+        "Capacitor",
+        "Gemini API",
+        "Vercel"
+      ],
+      "architecture": [
+        "Capacitor wraps the same React code as an Android app and an iOS project. The Android app is published as a test version on GitHub Releases; on iPhone the web app is added to the home screen.",
+        "The weekly planner is plain functions with no AI: it builds a week of workouts and meals from the answers, then works out the next week from what was really done.",
+        "The food scanner sends a photo to the Gemini API on the server and returns an estimate. Nothing is logged until the user confirms it.",
+        "React + Vite powers the responsive frontend, with reusable UI components, theme switching, dashboard cards, and chart-based analytics for personal insights.",
+        "Node.js and Express deliver a secure API layer for authentication, CRUD operations, aggregation endpoints, and JSON export workflows.",
+        "MongoDB with Mongoose stores user-scoped records for daily logs, habits, finances, study sessions, health entries, and dashboard summaries, using date-indexed collections for performance.",
+        "The application follows production-readiness practices with JWT auth, bcrypt password hashing, Helmet security headers, rate limiting, CORS restrictions, and environment-based configuration."
+      ],
+      "challenges": [
+        "Unifying 10 personal management modules into a single dashboard without making daily tracking feel heavy or fragmented.",
+        "Ensuring complex logic like habit streaks, Salah progress, calorie calculations, and finance report bucketing remain accurate and resilient under edge cases.",
+        "Protecting sensitive personal, health, and financial data while still enabling full export, monitoring, and secure deployment workflows."
+      ],
+      "lessonsLearned": [
+        "A strong product experience depends on empty, loading, and error states being handled intentionally in every module.",
+        "Server-side validation and automated tests are essential for data integrity because personal systems have subtle date and calculation edge cases.",
+        "For a personal operating system, security, backups, data export, and mobile usability matter just as much as feature richness."
+      ],
+      "futureImprovements": [
+        "Publish a signed Android release and an iPhone app.",
+        "Expand into a more robust multi-user or collaborative personal productivity platform without losing the single-user focus."
+      ],
+      "features": [
+        "Weekly planner that joins workouts and meals in one plan and adjusts it to what was really done.",
+        "Food scanner that estimates calories, protein, carbs and fat from a photo.",
+        "Android test app and web app, with light and dark themes in English, Bengali and Arabic.",
+        "Unified daily dashboard aggregating mood, tasks, habits, health, finance, and study progress.",
+        "Journal and reflection system with guided prompts and daily logging workflows.",
+        "Time tracking, finance tracking, habit heatmaps, fitness and nutrition tracking, and goal management.",
+        "Islamic tracker for Salah progress, vows, Quran log, and adhkar summaries.",
+        "One-click JSON export for complete user data ownership and backup."
+      ],
+      "apiEndpoints": [],
+      "githubUrl": "https://github.com/MSabbirHossen/Life-OS",
+      "liveUrl": "https://life-os-lime-pi.vercel.app",
+      "images": {
+        "alt": "Life OS today screen with prayer times, spending and habit cards",
+        "light": {
+          "small": "/screenshots/themed/life-os-light-800.webp",
+          "large": "/screenshots/themed/life-os-light.webp"
+        },
+        "dark": {
+          "small": "/screenshots/themed/life-os-dark-800.webp",
+          "large": "/screenshots/themed/life-os-dark.webp"
+        },
+        "share": "/screenshots/themed/life-os-share.jpg"
+      },
+      "translations": {
+        "ar": {
+          "category": "نظام إنتاجية شخصي متكامل",
+          "status": "مكتمل",
+          "overview": "Life OS لوحة شخصية لمستخدم واحد، تجمع اليوميات والمالية والعادات واللياقة والأهداف والمتابعة الإسلامية وإدارة الدراسة والتقارير في مكان واحد. تخطّط تمارين الأسبوع ووجباته، وتعمل على الويب وكتطبيق Android تجريبي.",
+          "recruiterHighlights": [
+            "خطوط تجميع MongoDB لخرائط العادات الحرارية وتصنيف المصروفات وسجلات الدراسة",
+            "تطبيق ويب وتطبيق Android تجريبي من شيفرة React نفسها باستخدام Capacitor"
+          ]
+        },
+        "bn": {
+          "category": "ফুল-স্ট্যাক পার্সোনাল প্রোডাক্টিভিটি সিস্টেম",
+          "status": "সম্পন্ন",
+          "overview": "Life OS একক-ব্যবহারকারীর একটি পার্সোনাল ড্যাশবোর্ড, যা জার্নাল, অর্থ, অভ্যাস, ফিটনেস, লক্ষ্য, ইসলামিক ট্র্যাকিং, পড়াশোনা ব্যবস্থাপনা ও রিপোর্টিং একটি ড্যাশবোর্ডে একত্র করে। প্রতি সপ্তাহের ব্যায়াম ও খাবারের পরিকল্পনা করে, আর ওয়েবে ও পরীক্ষামূলক Android অ্যাপে চলে।",
+          "recruiterHighlights": [
+            "হ্যাবিট হিটম্যাপ, খরচ বিভাজন ও স্টাডি লগের জন্য MongoDB অ্যাগ্রিগেশন পাইপলাইন",
+            "Capacitor দিয়ে একই React কোড থেকে ওয়েব অ্যাপ ও পরীক্ষামূলক Android অ্যাপ"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "madinah-prep",
+      "title": "Madinah Prep",
+      "category": "React + TypeScript",
+      "summary": "A packing checklist for new students going to Madinah.",
+      "build": "TypeScript, React 19 and Tailwind CSS. Everything is saved in your browser, so there is no account and no server.",
+      "highlights": [
+        "Tick off 135 items, from documents to kitchen things, and see what is left.",
+        "Works in English, Bengali and Arabic.",
+        "Print the list, share your progress as a link, or save a backup."
+      ],
+      "description": "Madinah Prep is a packing and paperwork checklist for new students of the Islamic University of Madinah. It has 135 items in 9 categories, works in English, Bengali and Arabic, and keeps everything in the browser, so it needs no account and no server.",
+      "role": "Solo Developer",
+      "period": "2026",
+      "stage": "completed",
+      "status": "published",
+      "featured": false,
+      "featuredOrder": 4,
+      "technologies": [
+        "TypeScript",
+        "React 19",
+        "Vite",
+        "Tailwind CSS v4",
+        "React Router 7",
+        "i18next",
+        "localStorage",
+        "Lucide Icons"
+      ],
+      "architecture": [
+        "The catalogue is a JSON file with each item in three languages: 101 required items, 31 that depend on the student and 3 optional ones.",
+        "Progress, custom items and settings are saved in localStorage. Saved data is checked field by field when it is loaded, so a damaged entry cannot break the app.",
+        "A share link carries only the name and the progress numbers. It never includes the items or personal notes.",
+        "GitHub Actions builds the site and publishes it on GitHub Pages."
+      ],
+      "challenges": [
+        "A single percentage had to be fair to everyone, so optional items, and conditional items the student has not chosen, do not count.",
+        "The items came from a printed list with unclear marks, so each one was checked and its source is kept with it.",
+        "The same page had to print cleanly in three languages, including Arabic from right to left."
+      ],
+      "lessonsLearned": [
+        "An app like this does not need a server. Keeping data on the device is simpler and more private.",
+        "Local data can be lost, so backup and restore are needed from the start."
+      ],
+      "futureImprovements": [],
+      "features": [
+        "Search and filter by requirement, status, category or where to buy the item.",
+        "Mark which items can be bought in Saudi Arabia.",
+        "Leave out things you do not need, such as cooking items, and progress is worked out without them.",
+        "Add, edit and delete your own items.",
+        "Export the dashboard as an image, or print an A4 checklist.",
+        "Back up everything to a JSON file and restore it later.",
+        "Light, dark and system themes, with right-to-left layout for Arabic."
+      ],
+      "apiEndpoints": [],
+      "githubUrl": "https://github.com/MSabbirHossen/Madinah-Prep",
+      "liveUrl": "https://msabbirhossen.github.io/Madinah-Prep/",
+      "images": {
+        "alt": "Madinah Prep dashboard: overall progress and a progress bar for each category",
+        "light": {
+          "small": "/screenshots/themed/madinah-prep-light-800.webp",
+          "large": "/screenshots/themed/madinah-prep-light.webp"
+        },
+        "dark": {
+          "small": "/screenshots/themed/madinah-prep-dark-800.webp",
+          "large": "/screenshots/themed/madinah-prep-dark.webp"
+        },
+        "share": "/screenshots/themed/madinah-prep-share.jpg"
+      }
+    },
+    {
+      "slug": "communication-system",
+      "title": "Communication System",
+      "category": "Encrypted Messaging Monorepo",
+      "summary": "Private chat that only the two people in it can read. Still in progress.",
+      "build": "TypeScript, React 19 and Matrix, a tested open standard for encrypted chat. More than 300 automated tests. There is no public version yet.",
+      "highlights": [
+        "Messages are locked on your device. The server cannot read them.",
+        "See your devices, verify them, and sign one out from another.",
+        "If a message cannot be encrypted, it is not sent."
+      ],
+      "description": "Communication System is a private one-to-one chat app for the web, Android and iOS. Messages are encrypted from end to end with Matrix, so the server only ever stores ciphertext. It is still in progress: the web app works against a local server, the phone apps pass their checks in an emulator and a simulator, and there is no public version yet.",
+      "role": "Solo Developer",
+      "period": "2026",
+      "stage": "in-progress",
+      "status": "published",
+      "featured": false,
+      "featuredOrder": 5,
+      "technologies": [
+        "TypeScript",
+        "React 19",
+        "Vite",
+        "Matrix (matrix-js-sdk)",
+        "Rust crypto (WebAssembly)",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Zod",
+        "Capacitor",
+        "Docker",
+        "Vitest & Playwright"
+      ],
+      "architecture": [
+        "A Matrix server (Synapse) owns accounts, rooms, device keys and encrypted messages. No custom cryptography was written: encryption comes from the official Matrix SDK.",
+        "A separate Express and MongoDB API is reserved for data that belongs to the app. It holds no messages, rooms or keys.",
+        "A pnpm monorepo holds the web app, the API, the phone apps and shared packages for types, validation, design tokens and logging.",
+        "The phone apps wrap the same web app with Capacitor and keep the session in the Android Keystore or the iOS Keychain.",
+        "Large decisions are written down first: six architecture decision records and a threat model with 28 threats and their status.",
+        "GitHub Actions runs the linter, type checks, tests and a scan for secrets, and starts a real Matrix server to test against."
+      ],
+      "challenges": [
+        "Choosing between a custom backend and Matrix. A small proof of concept checked that the server database holds only ciphertext, and Matrix won because writing a security protocol alone is too risky.",
+        "If encryption fails, the message must fail too. The app never falls back to sending plain text.",
+        "Two open tabs could damage the encryption store, so only one tab is active at a time.",
+        "Resending a message after a lost connection must not send it twice, so each message keeps the same transaction ID."
+      ],
+      "lessonsLearned": [
+        "Use a well-tested protocol for security instead of building one.",
+        "A threat model is most useful when every threat has a status and a test.",
+        "Testing on a real phone is a separate step. An emulator does not replace it."
+      ],
+      "futureImprovements": [
+        "Finish the checklist on a real phone",
+        "Turn on push delivery through Google and Apple",
+        "Add reporting and account deletion",
+        "Host a public beta"
+      ],
+      "features": [
+        "Encrypted one-to-one messages that only the devices in the chat can read.",
+        "Device list, device verification and signing out a device from another one.",
+        "A recovery key for encrypted history, shown once and never stored by the app.",
+        "Private by default: read receipts and being found by others are off until you turn them on.",
+        "Block people, and accept or decline a new conversation.",
+        "Push notifications that carry no message content. Delivery to phones is not switched on yet."
+      ],
+      "apiEndpoints": [],
+      "githubUrl": "https://github.com/MSabbirHossen/communication-system",
+      "liveUrl": null,
+      "images": {
+        "alt": "Communication System welcome screen: Private messaging, end to end",
+        "light": {
+          "small": "/screenshots/themed/communication-system-light-800.webp",
+          "large": "/screenshots/themed/communication-system-light.webp"
+        },
+        "dark": {
+          "small": "/screenshots/themed/communication-system-dark-800.webp",
+          "large": "/screenshots/themed/communication-system-dark.webp"
+        },
+        "share": "/screenshots/themed/communication-system-share.jpg"
+      }
+    },
+    {
+      "slug": "digital-life-lessons",
+      "title": "Digital Life Lessons",
+      "category": "MERN Stack",
+      "summary": "A place to write and share short life lessons.",
+      "build": "React, Express, MongoDB, Firebase login and Stripe. Premium opens only after the server confirms the payment.",
+      "highlights": [
+        "Write lessons and keep each one public or private.",
+        "Pay once for Premium to read and publish premium lessons.",
+        "Readers can report a lesson, and moderators review it."
+      ],
+      "description": "Built a full-stack learning and discussion platform for sharing practical life lessons with authenticated access, premium payment workflows, and admin moderation. Implemented with React, Node.js/Express, MongoDB, Firebase, and Stripe to demonstrate end-to-end MERN delivery, secure integration, and role-based access.",
+      "role": "Solo Developer",
+      "period": "2026, 2 weeks",
+      "stage": "completed",
+      "status": "published",
+      "featured": false,
+      "featuredOrder": 6,
+      "technologies": [
+        "MongoDB",
+        "Express 5",
+        "React 19",
+        "Node.js",
+        "Mongoose",
+        "Vite",
+        "Tailwind CSS v3",
+        "Firebase Auth",
+        "Firebase Admin SDK",
+        "Stripe API",
+        "React Router 7",
+        "Axios",
+        "React Toastify"
+      ],
+      "architecture": [
+        "Frontend architecture uses a modular React structure with pages, reusable components, custom hooks, context, services, and shared config.",
+        "Backend architecture uses Express REST APIs with controllers, routes, models, middleware, and environment-driven configuration.",
+        "State management combines React Context API (AuthContext) with custom hooks such as useApi and useLessonActions.",
+        "Authentication is split between Firebase Auth on the client and Firebase Admin SDK on the server for token verification.",
+        "Data modeling uses MongoDB and Mongoose schemas for users, lessons, comments, favorites, and reports.",
+        "Security controls include Helmet headers, CORS configuration, rate limiting, and input validation."
+      ],
+      "challenges": [
+        "Integrating Firebase authentication across the client and server was difficult because access had to stay synchronized across protected actions.",
+        "Managing premium content access control with Stripe webhooks required reliable server-side verification before unlocking paid content.",
+        "Implementing admin moderation introduced role-based branching across multiple user actions and views.",
+        "Handling real-time UI updates across different user roles required careful state handling to keep the interface consistent after mutations."
+      ],
+      "lessonsLearned": [
+        "Strengthened full-stack MERN development through third-party integrations such as Firebase and Stripe.",
+        "Improved understanding of role-based access control and how it affects both routing and API behavior.",
+        "Built better habits for managing complex application state with custom hooks and context.",
+        "Applied secure API design patterns with token validation, rate limiting, and server-side trust boundaries."
+      ],
+      "futureImprovements": [
+        "Real-time lesson notifications",
+        "AI-assisted lesson recommendations",
+        "Comment threading and nested discussions",
+        "Social sharing analytics",
+        "Mobile app development"
+      ],
+      "features": [
+        "Implemented lesson CRUD workflows with public and private visibility so users can control who sees their content.",
+        "Built a lesson reporting system to support moderation and content review.",
+        "Added a Premium membership, paid once through Stripe, that lets members read and publish premium lessons.",
+        "Supported likes, comments, and favorites to make the platform interactive for returning users.",
+        "Implemented Firebase Authentication with email/password and Google OAuth to protect user sessions.",
+        "Added search, filter, and sort controls to help users navigate lessons efficiently.",
+        "Built a moderator and admin area for reports, lessons, members and site statistics.",
+        "Applied role-based access control for visitors, members, premium members, moderators and admins.",
+        "Kept the interface responsive across mobile, tablet, and desktop breakpoints.",
+        "Used toast notifications and explicit error handling to keep async actions understandable."
+      ],
+      "apiEndpoints": [
+        "POST /api/auth/register - Register new user",
+        "GET /api/auth/me - Return the current authenticated user",
+        "GET /api/lessons/public - Fetch public lessons for browsing",
+        "POST /api/lessons - Create a new lesson for authenticated users",
+        "GET /api/lessons/:id - Fetch a single lesson by id",
+        "POST /api/lessons/:id/like - Toggle like state for a lesson",
+        "GET /api/lessons/:id/comments - Read the comments on a lesson",
+        "POST /api/stripe/create-checkout-session - Start the premium checkout flow",
+        "GET /api/stripe/payment-status - Check whether the Premium payment went through",
+        "DELETE /api/auth/me - Delete your own account",
+        "GET /api/auth/admin/users - List users for admin review"
+      ],
+      "githubUrl": "https://github.com/MSabbirHossen/Digital-Life-Lessons",
+      "liveUrl": "https://digital-life-lessons-client.vercel.app/",
+      "images": {
+        "alt": "Digital Life Lessons home screen",
+        "light": {
+          "small": "/screenshots/themed/digital-life-lessons-light-800.webp",
+          "large": "/screenshots/themed/digital-life-lessons-light.webp"
+        },
+        "dark": {
+          "small": "/screenshots/themed/digital-life-lessons-dark-800.webp",
+          "large": "/screenshots/themed/digital-life-lessons-dark.webp"
+        },
+        "share": "/screenshots/themed/digital-life-lessons-share.jpg"
+      }
+    },
+    {
+      "slug": "export-import-project",
+      "title": "ImportHub",
+      "category": "MERN Stack",
+      "summary": "A marketplace that connects exporters with importers.",
+      "build": "React, Express and MongoDB. Two people cannot order the same last item, because the server takes stock in one step.",
+      "highlights": [
+        "Exporters list products, and importers request them.",
+        "Each order moves from pending to confirmed, shipped and delivered.",
+        "One account can be an importer, an exporter or both."
+      ],
+      "description": "Built a full-stack marketplace for connecting exporters and importers, covering product listings, import requests and order tracking. A request holds its stock at once, then moves from pending to confirmed, shipped and delivered. Implemented with React, Node.js/Express, MongoDB Atlas, Firebase, and security middleware to demonstrate MVC architecture, secure API design, and production-focused deployment.",
+      "role": "Solo Developer",
+      "period": "2026, 2 weeks",
+      "stage": "completed",
+      "status": "published",
+      "featured": false,
+      "featuredOrder": 7,
+      "technologies": [
+        "MongoDB Atlas",
+        "Express.js",
+        "React 19",
+        "Node.js",
+        "Mongoose",
+        "Firebase Admin SDK",
+        "Vite",
+        "React Router",
+        "Tailwind CSS",
+        "Helmet",
+        "Express Rate Limit",
+        "Axios"
+      ],
+      "architecture": [
+        "Frontend uses a modular React + Vite structure in import-export-hub-client/ with reusable components and custom hooks for data flow.",
+        "React Context holds the signed-in user and the theme, and a shared useFetch hook loads data for each page.",
+        "Backend uses an Express REST API with MVC boundaries across routes, controllers, and Mongoose models.",
+        "Firebase JWT verification middleware protects authenticated requests and keeps client and server authorization aligned.",
+        "Deployment uses MongoDB Atlas for data, Firebase for authentication, and Vercel for both the website and the API.",
+        "Security hardening includes Helmet headers, CORS whitelisting, rate limiting, and MongoDB IP restrictions."
+      ],
+      "challenges": [
+        "Two people must not buy the last item: a request takes stock with a single conditional database update, and cancelling returns it once.",
+        "Integrating Firebase authentication tokens with the Express backend was challenging because secure requests had to be verified before any marketplace action could proceed.",
+        "Configuring Mongoose schemas for product and import relationships required careful data modeling to keep the workflow consistent.",
+        "Coordinating MongoDB and Firebase initialization timing was important so authentication and data access stayed reliable.",
+        "Implementing full-stack error handling helped keep failures visible instead of letting them break the user flow silently."
+      ],
+      "lessonsLearned": [
+        "Improved Firebase Admin SDK usage for JWT verification and secure request handling.",
+        "Reinforced MVC architecture in Express by separating routes, controllers, and models.",
+        "Built a clearer understanding of cloud database integration with Mongoose ODM and MongoDB Atlas.",
+        "Applied security practices such as Helmet, CORS, and rate limiting across the stack.",
+        "Saw how documentation improves maintainability on full-stack projects."
+      ],
+      "futureImprovements": [
+        "Add bulk import operations for large datasets",
+        "Send notifications in real time",
+        "Take payments on the site: today the exporter and importer arrange payment directly",
+        "Share the request limits between server instances",
+        "Implement AI-powered product recommendations"
+      ],
+      "features": [
+        "Exporters list products and see who ordered them; importers request stock and follow each order.",
+        "Orders move through pending, confirmed, shipped and delivered.",
+        "Importers can change or cancel a request until the exporter confirms it.",
+        "One account can be an importer, an exporter or both.",
+        "In-app notifications for orders.",
+        "Search, filters and pagination for products.",
+        "Site-wide analytics for admins."
+      ],
+      "apiEndpoints": [],
+      "githubUrl": "https://github.com/MSabbirHossen/export-import-project",
+      "liveUrl": "https://import-export-hub-client.vercel.app/",
+      "images": {
+        "alt": "ImportHub home screen",
+        "light": {
+          "small": "/screenshots/themed/import-export-hub-light-800.webp",
+          "large": "/screenshots/themed/import-export-hub-light.webp"
+        },
+        "dark": {
+          "small": "/screenshots/themed/import-export-hub-dark-800.webp",
+          "large": "/screenshots/themed/import-export-hub-dark.webp"
+        },
+        "share": "/screenshots/themed/import-export-hub-share.jpg"
+      }
+    },
+    {
+      "slug": "movie-explorer",
+      "title": "MovieExplorer",
+      "category": "React + API Integration",
+      "summary": "Search films and TV shows, and keep a watchlist.",
+      "build": "React 19 and Tailwind CSS, with data from the TVMaze API. Search waits until you pause typing, so it makes fewer requests.",
+      "highlights": [
+        "Search for a title and see results as you type.",
+        "Filter by genre and status, and sort by rating, date or title.",
+        "Save titles to a watchlist that stays in your browser."
+      ],
+      "description": "A modern, responsive, and feature-rich Movie & TV Show Explorer application built with React 19, Vite, and Tailwind CSS, powered by the TVMaze API. Users can browse thousands of titles, search dynamically, filter by genre and status, sort results, view rich details in a glassmorphic modal, and manage a persistent watchlist.",
+      "role": "Solo Developer",
+      "period": "2026, 2 weeks",
+      "stage": "completed",
+      "status": "published",
+      "featured": false,
+      "featuredOrder": 8,
+      "technologies": [
+        "React",
+        "Vite",
+        "Tailwind CSS",
+        "TVMaze API",
+        "Context API",
+        "localStorage"
+      ],
+      "architecture": [
+        "Built with React 19 and Vite for a fast development experience and optimized production builds.",
+        "Uses a dedicated MovieContext (Context API) to manage global state for movies, filters, search results, and watchlist favorites.",
+        "A services layer (tvmazeApi.js) encapsulates all TVMaze REST API calls, keeping data-fetching logic separate from UI components.",
+        "Component-driven architecture with reusable pieces such as MovieCard, MovieModal, SearchBar, FeaturedShows, and WatchlistView.",
+        "Client-side persistence for the watchlist is handled via browser localStorage, requiring no backend or database.",
+        "Styled entirely with Tailwind CSS v4, including custom glassmorphism effects and micro-animations defined in index.css."
+      ],
+      "challenges": [
+        "Implementing a live, debounced search experience against the TVMaze search API while keeping the UI responsive and avoiding excessive network requests.",
+        "Designing rich filtering and sorting (by genre, status, rating, release date, and title) that works smoothly together with paginated \"load more\" browsing.",
+        "Building an accessible, glassmorphic details modal that supports closing via the close button, backdrop click, and the Escape key, while locking background scroll.",
+        "Sanitizing and formatting raw HTML synopsis data returned by the TVMaze API for safe, clean display."
+      ],
+      "lessonsLearned": [
+        "Using the Context API effectively for a mid-sized app can eliminate the need for heavier state management libraries while still keeping state predictable.",
+        "Debouncing search input and managing loading states significantly improves perceived performance and user experience.",
+        "Persisting user preferences like a watchlist in localStorage is a simple yet effective way to add app-like continuity without a backend.",
+        "Careful component decomposition (Navbar, HeroBanner, MovieCard, MovieModal, etc.) makes a feature-rich UI much easier to maintain and extend."
+      ],
+      "futureImprovements": [
+        "Add backend/user authentication to sync watchlists across devices instead of relying solely on localStorage.",
+        "Introduce infinite scroll as an alternative to the \"Load More\" button for catalog browsing.",
+        "Add episode-level browsing and tracking using the embedded episodes data already available from the TVMaze API.",
+        "Improve accessibility further with more comprehensive keyboard navigation and ARIA support across all interactive components."
+      ],
+      "features": [
+        "Browse a paginated catalog of TV shows and movies with rich poster imagery and ratings.",
+        "Search titles dynamically with debounced TVMaze API requests for a responsive experience.",
+        "Filter by genre and status, sort by rating, release date, or title, and load more results on demand.",
+        "Open accessible show details with cast, episodes, sanitized synopsis content, and keyboard-friendly dismissal.",
+        "Save favorite titles to a persistent watchlist backed by browser localStorage."
+      ],
+      "apiEndpoints": [
+        "GET https://api.tvmaze.com/shows?page=:page - Fetch paginated show catalog",
+        "GET https://api.tvmaze.com/search/shows?q=:query - Search shows by query",
+        "GET https://api.tvmaze.com/shows/:id?embed[]=cast&embed[]=episodes - Fetch show details with cast and episodes"
+      ],
+      "githubUrl": "https://github.com/MSabbirHossen/movieExplorer",
+      "liveUrl": "https://movieexplorer-pink.vercel.app",
+      "images": {
+        "alt": "MovieExplorer home screen",
+        "light": {
+          "small": "/screenshots/themed/movie-explorer-light-800.webp",
+          "large": "/screenshots/themed/movie-explorer-light.webp"
+        },
+        "dark": null,
+        "share": "/screenshots/themed/movie-explorer-share.jpg"
+      }
+    },
+    {
+      "slug": "online-game-library",
+      "title": "GameHub",
+      "category": "React + Firebase",
+      "summary": "Find a mobile game, compare it and open it in the store.",
+      "build": "React 19, Tailwind CSS and Firebase login. The games are part of the site itself, so it needs no database.",
+      "highlights": [
+        "Search, filter and sort games, then share the result as a link.",
+        "Compare App Store rating, download size and requirements.",
+        "Save games to a shelf on your device, with no account."
+      ],
+      "description": "GameHub is a shelf of mobile games. You can browse 22 games by type, compare their App Store rating, download size and requirements, and open each one in the official store. Built with React 19, Vite, Tailwind CSS and Firebase Authentication.",
+      "role": "Solo Developer",
+      "period": "2026, 2 weeks",
+      "stage": "completed",
+      "status": "published",
+      "featured": false,
+      "featuredOrder": 9,
+      "technologies": [
+        "React 19",
+        "Vite",
+        "Tailwind CSS v4",
+        "Firebase Auth",
+        "React Router",
+        "React Icons"
+      ],
+      "architecture": [
+        "The games live in a JSON file in the code, so browsing needs no database. A script refreshes ratings, sizes and requirements from the App Store.",
+        "Saved games stay on the device, so the shelf works without an account.",
+        "Firebase Authentication handles email and Google accounts. Only the profile pages need a login.",
+        "The build writes an HTML file for each page, a sitemap and a real 404 page.",
+        "Firebase Hosting sets the caching and security headers, including a Content-Security-Policy."
+      ],
+      "challenges": [
+        "Search, filters and sorting had to work together, so their state is kept in the page address and any search can be shared.",
+        "Account pages had to cover the whole life of an account: email confirmation, password reset, profile editing and deletion.",
+        "Cover artwork for every game had to load fast, so each cover is stored locally in several sizes."
+      ],
+      "lessonsLearned": [
+        "Deepened understanding of Firebase authentication flows with email/password and Google OAuth.",
+        "A small, fixed catalogue does not need a database.",
+        "Keeping search state in the address makes pages easy to share and to go back to."
+      ],
+      "futureImprovements": [
+        "Add more games",
+        "Sync the shelf between devices for people with an account"
+      ],
+      "features": [
+        "Search, filter and sort games, with an address you can share for every search",
+        "App Store rating, download size and requirements for each game",
+        "Save games to a shelf on your device, with no account needed",
+        "Accounts with email or Google: email confirmation, password reset, profile editing and deletion",
+        "Light and dark themes that follow the device setting",
+        "Official cover artwork for every game"
+      ],
+      "apiEndpoints": [],
+      "githubUrl": "https://github.com/MSabbirHossen/Online-Game-Library",
+      "liveUrl": "https://online-game-library.web.app/",
+      "images": {
+        "alt": "GameHub home screen",
+        "light": {
+          "small": "/screenshots/themed/game-library-light-800.webp",
+          "large": "/screenshots/themed/game-library-light.webp"
+        },
+        "dark": {
+          "small": "/screenshots/themed/game-library-dark-800.webp",
+          "large": "/screenshots/themed/game-library-dark.webp"
+        },
+        "share": "/screenshots/themed/game-library-share.jpg"
+      }
+    },
+    {
+      "slug": "personal-app-store",
+      "title": "Personal App Store",
+      "category": "React + Firebase",
+      "summary": "Find apps, install them and see them all in one list.",
+      "build": "React 19 and Firebase login. Installed apps are saved in your browser, so it needs no backend.",
+      "highlights": [
+        "Search and sort the app catalogue.",
+        "Log in with Google, GitHub or email.",
+        "Installed apps stay in your list after a refresh."
+      ],
+      "description": "Built a responsive app discovery platform with search, sorting, protected routes, and persistent installation tracking. Implemented with React 19, Vite, Firebase Auth, React Router, Tailwind CSS, and DaisyUI to demonstrate client-side state management and multi-provider authentication workflows.",
+      "role": "Solo Developer",
+      "period": "2026, 3 weeks",
+      "stage": "completed",
+      "status": "published",
+      "featured": false,
+      "featuredOrder": 10,
+      "technologies": [
+        "Vite 7.2",
+        "React 19.2",
+        "Firebase 12.12",
+        "React Router 7.12",
+        "Tailwind CSS 4.1",
+        "DaisyUI 5.5",
+        "Recharts 3.6",
+        "React Icons 5.5",
+        "React Toastify 11.0"
+      ],
+      "architecture": [
+        "Component-based architecture uses modular directories for components, pages, provider, context, and Firebase utilities.",
+        "Firebase Authentication supports email/password, Google OAuth, and GitHub OAuth sign-in flows.",
+        "Context API powers global auth state with AuthProvider and PrivateRoute protection.",
+        "localStorage preserves app installation state across sessions without a backend dependency.",
+        "React Router v7 handles protected routes and dynamic app data loading with appsLoader."
+      ],
+      "challenges": [
+        "Integrating Firebase authentication with multiple OAuth providers required careful state persistence across sign-in methods.",
+        "Protecting routes while preserving app installation data across refreshes was difficult without a backend, so localStorage had to stay reliable."
+      ],
+      "lessonsLearned": [
+        "Improved React 19 and Vite workflow choices for a fast client-side experience.",
+        "Strengthened protected route patterns with Context API state management.",
+        "Built a better understanding of client-side persistence with localStorage when no database is involved."
+      ],
+      "futureImprovements": [
+        "Complete the profile page with user data editing",
+        "Implement a banner slider with auto-rotating content",
+        "Add a newsletter signup section",
+        "Integrate advanced animations with Framer Motion",
+        "Deploy to Firebase Hosting with production domain setup"
+      ],
+      "features": [],
+      "apiEndpoints": [],
+      "githubUrl": "https://github.com/MSabbirHossen/Personal_App-Store_Authentication",
+      "liveUrl": "https://personal-app-store-89cac.web.app/",
+      "images": {
+        "alt": "Personal App Store home screen",
+        "light": {
+          "small": "/screenshots/themed/app-store-light-800.webp",
+          "large": "/screenshots/themed/app-store-light.webp"
+        },
+        "dark": null,
+        "share": "/screenshots/themed/app-store-share.jpg"
+      }
+    }
+  ],
+  "experience": [
+    {
+      "slug": "report-bd",
+      "period": "2026",
+      "periodNote": "Active Development",
+      "role": "Solo Full-Stack Developer",
+      "organization": "BPS Report",
+      "organizationNote": "Mentorship & Personal Reporting Platform",
+      "summary": "Built a personal reporting and mentorship platform with TypeScript, React 19, Express 4 REST API, MongoDB Atlas, and Firebase Auth.",
+      "outcomes": [
+        "Added revision counters and atomic review updates, so two people editing the same report cannot overwrite each other.",
+        "Wrote a shared calculation package with 169 automated tests, plus printable A4 reports in Bengali, English and Arabic."
+      ],
+      "technologies": [
+        "TypeScript",
+        "React 19",
+        "Node.js",
+        "Express",
+        "MongoDB Driver",
+        "Firebase Auth",
+        "Tailwind CSS",
+        "TanStack Query",
+        "Zod Validation",
+        "Docker"
+      ],
+      "projectSlug": "report-bd",
+      "metrics": []
+    },
+    {
+      "slug": "eta-digital-education-platform",
+      "period": "2026",
+      "periodNote": "Completed",
+      "role": "Solo Full-Stack Developer",
+      "organization": "Exploratory Training Academy (ETA)",
+      "organizationNote": "EdTech Monorepo Architecture",
+      "summary": "Built and deployed an academic platform covering curriculum planning, exams, GPA publishing, guardian monitoring and an AI study assistant, in a Turborepo monorepo.",
+      "outcomes": [
+        "Shared types across Next.js 16 App Router, React 19, and modular Express REST APIs with shared Turborepo packages.",
+        "Ran exam timing and scoring on the server, added pages in English, Bengali and Arabic (RTL), and built a RAG study assistant (\"Ask ETA\")."
+      ],
+      "technologies": [
+        "TypeScript",
+        "Next.js 16",
+        "React 19",
+        "Node.js",
+        "Express",
+        "MongoDB Atlas",
+        "Firebase Auth",
+        "Tailwind CSS v4",
+        "Turborepo",
+        "OpenAI (RAG)",
+        "Vercel"
+      ],
+      "projectSlug": "eta-digital-education-platform",
+      "metrics": []
+    },
+    {
+      "slug": "life-os",
+      "period": "2026",
+      "periodNote": "Completed",
+      "role": "Full Stack MERN Developer",
+      "organization": "Life OS",
+      "organizationNote": "Personal Productivity System",
+      "summary": "Built and deployed a personal dashboard with 10 tracking modules, a weekly workout and meal planner, and an Android test app built with Capacitor.",
+      "outcomes": [
+        "Wrote MongoDB aggregation pipelines for habit heatmaps, expense bucketing, and study logs.",
+        "Added bcrypt password hashing, Helmet headers, rate limiting and a one-click JSON export."
+      ],
+      "technologies": [
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "JWT Auth",
+        "Recharts",
+        "Tailwind CSS"
+      ],
+      "projectSlug": "life-os",
+      "metrics": []
+    },
+    {
+      "slug": "community-mentorship",
+      "period": "2025 – Present",
+      "periodNote": "Voluntary Leadership",
+      "role": "Community Administrator & Peer Mentor",
+      "organization": "Islamic University of Madina Facebook Group",
+      "organizationNote": "Non-Profit Peer Network",
+      "summary": "Co-administer a 10,000+ member student community providing voluntary, structured orientation for prospective Bangladeshi applicants navigating Saudi university admissions and academic scholarship procedures.",
+      "outcomes": [
+        "Directly guided approximately 350 prospective applicants through documentation standards, institutional requirements, and portal submission workflows during the 2026 intake cycle.",
+        "Facilitated peer-support operations across the community where 51 total applicants achieved primary institutional selection and 15 secured final university admission with visa issuance.",
+        "Authored clear informational guides, clarified prerequisite academic equivalencies, and resolved applicant inquiries voluntarily and free of charge."
+      ],
+      "technologies": [
+        "Community Administration",
+        "Applicant Guidance",
+        "Technical Documentation",
+        "Workflow Coordination",
+        "Peer Mentoring"
+      ],
+      "projectSlug": null,
+      "metrics": [
+        {
+          "value": "10,000+",
+          "label": "community members"
+        },
+        {
+          "value": "~350",
+          "label": "applicants guided in 2026"
+        },
+        {
+          "value": "51",
+          "label": "primary selections"
+        },
+        {
+          "value": "15",
+          "label": "admissions with visas"
+        }
+      ],
+      "translations": {
+        "ar": {
+          "role": "مشرف مجتمع ومرشد أقران",
+          "company": "مجموعة الجامعة الإسلامية بالمدينة المنورة على فيسبوك · شبكة أقران غير ربحية",
+          "period": "2025 – الآن · قيادة تطوعية",
+          "desc": "أشارك في إدارة مجتمع طلابي يضم أكثر من 10,000 عضو، يقدّم توجيهًا تطوعيًا منظّمًا للمتقدّمين البنغاليين المحتملين في إجراءات القبول بالجامعات السعودية والمنح الدراسية.",
+          "outcomes": [
+            "أرشدتُ مباشرةً نحو 350 متقدّمًا خلال دورة القبول 2026 في معايير المستندات والمتطلبات المؤسسية وخطوات التقديم عبر البوابات.",
+            "سهّلتُ عمليات دعم الأقران في المجتمع، حيث حصل 51 متقدّمًا على القبول المبدئي، وحصل 15 على القبول الجامعي النهائي مع إصدار التأشيرة."
+          ]
+        },
+        "bn": {
+          "role": "কমিউনিটি অ্যাডমিনিস্ট্রেটর ও পিয়ার মেন্টর",
+          "company": "মদিনা ইসলামিক ইউনিভার্সিটি ফেসবুক গ্রুপ · অলাভজনক পিয়ার নেটওয়ার্ক",
+          "period": "২০২৫ – বর্তমান · স্বেচ্ছাসেবী নেতৃত্ব",
+          "desc": "১০,০০০+ সদস্যের একটি শিক্ষার্থী কমিউনিটির সহ-পরিচালনা করি, যা সৌদি বিশ্ববিদ্যালয়ে ভর্তি ও স্কলারশিপ প্রক্রিয়ায় সম্ভাব্য বাংলাদেশি আবেদনকারীদের স্বেচ্ছাসেবী, কাঠামোবদ্ধ দিকনির্দেশনা দেয়।",
+          "outcomes": [
+            "২০২৬ ভর্তি মৌসুমে প্রায় ৩৫০ জন আবেদনকারীকে ডকুমেন্টেশন মান, প্রাতিষ্ঠানিক শর্ত ও পোর্টালে আবেদন জমার প্রক্রিয়ায় সরাসরি নির্দেশনা দিয়েছি।",
+            "কমিউনিটিজুড়ে পিয়ার-সাপোর্ট কার্যক্রমে সহায়তা করেছি, যেখানে মোট ৫১ জন আবেদনকারী প্রাথমিক নির্বাচন পেয়েছেন এবং ১৫ জন ভিসাসহ চূড়ান্ত ভর্তি নিশ্চিত করেছেন।"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "digital-life-lessons",
+      "period": "2026",
+      "periodNote": "2-week build",
+      "role": "Full Stack MERN Developer",
+      "organization": "Digital Life Lessons",
+      "organizationNote": "Content & Monetization Platform",
+      "summary": "Built and deployed an interactive community platform for sharing practical life lessons, featuring role-based admin moderation, Stripe payment checkout, and Firebase authentication.",
+      "outcomes": [
+        "Integrated Stripe checkout sessions and webhooks so a one-time payment unlocks Premium only after the server confirms it.",
+        "Implemented Firebase client/server authentication and structured MongoDB models for interactive community engagement."
+      ],
+      "technologies": [
+        "MongoDB",
+        "Express.js",
+        "React",
+        "Node.js",
+        "Firebase Auth",
+        "Stripe API",
+        "Tailwind CSS"
+      ],
+      "projectSlug": "digital-life-lessons",
+      "metrics": [],
+      "translations": {
+        "ar": {
+          "role": "مطوّر MERN متكامل",
+          "company": "Digital Life Lessons · منصة محتوى بعضوية مدفوعة",
+          "period": "2026 · بناء خلال أسبوعين",
+          "desc": "بنيتُ ونشرتُ منصة مجتمعية تفاعلية لمشاركة دروس الحياة العملية، مع إشراف إداري قائم على الأدوار، ودفع عبر Stripe، ومصادقة Firebase.",
+          "outcomes": [
+            "دمجتُ جلسات الدفع وخطافات الويب (webhooks) في Stripe، فلا تُفعَّل عضوية Premium المدفوعة مرة واحدة إلا بعد أن يؤكد الخادم الدفع.",
+            "نفّذتُ مصادقة Firebase على العميل والخادم، وصمّمتُ نماذج MongoDB منظّمة لتفاعل المجتمع."
+          ]
+        },
+        "bn": {
+          "role": "ফুল-স্ট্যাক MERN ডেভেলপার",
+          "company": "Digital Life Lessons · কনটেন্ট ও মনিটাইজেশন প্ল্যাটফর্ম",
+          "period": "২০২৬ · ২ সপ্তাহে নির্মিত",
+          "desc": "বাস্তব জীবনের শিক্ষা শেয়ার করার একটি ইন্টারঅ্যাকটিভ কমিউনিটি প্ল্যাটফর্ম তৈরি ও ডেপ্লয় করেছি, যাতে আছে রোল-ভিত্তিক অ্যাডমিন মডারেশন, Stripe পেমেন্ট চেকআউট এবং Firebase অথেন্টিকেশন।",
+          "outcomes": [
+            "Stripe চেকআউট সেশন ও ওয়েবহুক যুক্ত করেছি, তাই সার্ভার পেমেন্ট নিশ্চিত করার পরেই এককালীন পেমেন্টের Premium চালু হয়।",
+            "Firebase ক্লায়েন্ট/সার্ভার অথেন্টিকেশন এবং কমিউনিটি এনগেজমেন্টের জন্য কাঠামোবদ্ধ MongoDB মডেল তৈরি করেছি।"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "export-import-project",
+      "period": "2026",
+      "periodNote": "2-week build",
+      "role": "Full Stack Developer",
+      "organization": "ImportHub",
+      "organizationNote": "Self-initiated product work",
+      "summary": "Delivered a deployed import/export workflow marketplace, translating a multi-stakeholder business process into a secured full-stack product.",
+      "outcomes": [
+        "Constructed Express REST APIs with MVC architecture and Firebase JWT authentication middleware.",
+        "Hardened cloud deployment with CORS whitelisting, rate limiting, and MongoDB Atlas database security."
+      ],
+      "technologies": [
+        "MongoDB Atlas",
+        "Express.js",
+        "React",
+        "Node.js",
+        "Firebase Admin SDK",
+        "Vite"
+      ],
+      "projectSlug": "export-import-project",
+      "metrics": [],
+      "translations": {
+        "ar": {
+          "role": "مطوّر متكامل (Full Stack)",
+          "company": "ImportHub · عمل ذاتي على منتج",
+          "period": "2026 · بناء خلال أسبوعين",
+          "desc": "سلّمتُ سوقًا منشورًا لسير عمل الاستيراد والتصدير، محوّلًا عملية تجارية متعددة الأطراف إلى منتج متكامل وآمن.",
+          "outcomes": [
+            "بنيتُ واجهات Express REST بمعمارية MVC مع وسيط مصادقة JWT عبر Firebase.",
+            "عزّزتُ أمان النشر السحابي عبر قائمة CORS المسموح بها، وتحديد معدل الطلبات، وأمان قاعدة بيانات MongoDB Atlas."
+          ]
+        },
+        "bn": {
+          "role": "ফুল-স্ট্যাক ডেভেলপার",
+          "company": "ImportHub · স্ব-উদ্যোগী প্রোডাক্ট কাজ",
+          "period": "২০২৬ · ২ সপ্তাহে নির্মিত",
+          "desc": "একটি ডেপ্লয় করা ইমপোর্ট/এক্সপোর্ট ওয়ার্কফ্লো মার্কেটপ্লেস তৈরি করেছি, যেখানে বহু-পক্ষের একটি ব্যবসায়িক প্রক্রিয়াকে নিরাপদ ফুল-স্ট্যাক প্রোডাক্টে রূপ দিয়েছি।",
+          "outcomes": [
+            "MVC আর্কিটেকচার ও Firebase JWT অথেন্টিকেশন মিডলওয়্যারসহ Express REST API তৈরি করেছি।",
+            "CORS হোয়াইটলিস্টিং, রেট লিমিটিং ও MongoDB Atlas ডেটাবেস সিকিউরিটির মাধ্যমে ক্লাউড ডেপ্লয়মেন্ট সুরক্ষিত করেছি।"
+          ]
+        }
+      }
+    },
+    {
+      "slug": "movie-explorer",
+      "period": "2026",
+      "periodNote": "2-week build",
+      "role": "Frontend & API Integration Engineer",
+      "organization": "MovieExplorer",
+      "organizationNote": "Media Discovery Engine",
+      "summary": "Built a movie and TV catalogue with debounced REST API search, multi-criteria filtering, accessible modals, and persistent client-side storage.",
+      "outcomes": [
+        "Kept data fetching separate from the UI with a Context API store.",
+        "Built a responsive UI and debounced search to cut unnecessary API calls."
+      ],
+      "technologies": [
+        "React 19",
+        "Vite",
+        "Tailwind CSS v4",
+        "Context API",
+        "TVMaze API",
+        "localStorage"
+      ],
+      "projectSlug": "movie-explorer",
+      "metrics": []
+    },
+    {
+      "slug": "online-game-library",
+      "period": "2026",
+      "periodNote": "2-week build",
+      "role": "Full Stack Developer",
+      "organization": "GameHub",
+      "organizationNote": "Online Game Library",
+      "summary": "Built a catalogue of mobile games with search, comparison, a shelf saved on the device and Firebase accounts.",
+      "outcomes": [
+        "Added email and Google accounts with email confirmation, password reset and account deletion.",
+        "Kept search and filters in the page address, so any search can be shared."
+      ],
+      "technologies": [
+        "React 19",
+        "Vite",
+        "Tailwind CSS v4",
+        "Firebase Auth"
+      ],
+      "projectSlug": "online-game-library",
+      "metrics": []
+    },
+    {
+      "slug": "personal-app-store",
+      "period": "2026",
+      "periodNote": "3-week build",
+      "role": "Frontend Engineer",
+      "organization": "Personal App Store",
+      "organizationNote": "Discovery Platform",
+      "summary": "Built an app store interface with multi-provider OAuth, persistent installation state, and dynamic route loading with React Router v7.",
+      "outcomes": [
+        "Implemented Google, GitHub, and email authentication via Firebase Auth and React Context.",
+        "Saved installed apps in localStorage, with no backend."
+      ],
+      "technologies": [
+        "React 19",
+        "Vite",
+        "Firebase Auth",
+        "React Router v7",
+        "DaisyUI",
+        "Tailwind CSS"
+      ],
+      "projectSlug": "personal-app-store",
+      "metrics": []
+    }
+  ],
+  "education": [
+    {
+      "slug": "bachelor-of-science-in-computer-science-bs-cs",
+      "when": "2025 to now",
+      "current": true,
+      "institution": "Faculty of Science, Islamic University of Madinah",
+      "degree": "Bachelor of Science in Computer Science (BS CS)",
+      "summary": "Undergraduate studies focused on core computer science foundations, algorithms, data structures, web application architecture, and defensive secure coding in Medina, Saudi Arabia.",
+      "topics": [
+        "Algorithms & Data Structures",
+        "Software Engineering",
+        "Database Systems",
+        "Computer Networks"
+      ],
+      "translations": {
+        "ar": {
+          "when": "2025 حتى الآن",
+          "status": "قيد الدراسة",
+          "institution": "كلية العلوم، الجامعة الإسلامية بالمدينة المنورة",
+          "degree": "بكالوريوس العلوم في علوم الحاسب",
+          "desc": "دراسة جامعية تركّز على أسس علوم الحاسب والخوارزميات وهياكل البيانات ومعمارية تطبيقات الويب والبرمجة الآمنة، في المدينة المنورة بالمملكة العربية السعودية."
+        },
+        "bn": {
+          "when": "২০২৫ থেকে এখন",
+          "status": "চলমান",
+          "institution": "বিজ্ঞান অনুষদ, ইসলামিক ইউনিভার্সিটি অব মদিনা",
+          "degree": "কম্পিউটার সায়েন্সে বিএসসি (BS CS)",
+          "desc": "কম্পিউটার সায়েন্সের মূল ভিত্তি, অ্যালগরিদম, ডেটা স্ট্রাকচার, ওয়েব অ্যাপ্লিকেশন আর্কিটেকচার এবং সুরক্ষিত কোডিংয়ে কেন্দ্রীভূত স্নাতক অধ্যয়ন, মদিনা, সৌদি আরব।"
+        }
+      }
+    },
+    {
+      "slug": "diploma-in-arabic-language-for-non-native-speakers",
+      "when": "2024 to 2025",
+      "current": false,
+      "institution": "Arabic Language Institute, Islamic University of Madinah",
+      "degree": "Diploma in Arabic Language for Non-Native Speakers",
+      "summary": "Completed an intensive two-semester academic curriculum in classical Arabic grammar, linguistics, rhetoric, and academic reading comprehension.",
+      "topics": [
+        "Classical Arabic",
+        "Syntax & Morphology",
+        "Linguistics",
+        "Academic Reading"
+      ],
+      "translations": {
+        "ar": {
+          "when": "2024 إلى 2025",
+          "status": "مكتمل",
+          "institution": "معهد تعليم اللغة العربية، الجامعة الإسلامية بالمدينة المنورة",
+          "degree": "دبلوم اللغة العربية لغير الناطقين بها",
+          "desc": "أتممتُ منهجًا أكاديميًا مكثّفًا لمدة فصلين دراسيين في النحو العربي واللسانيات والبلاغة والقراءة الأكاديمية."
+        },
+        "bn": {
+          "when": "২০২৪ থেকে ২০২৫",
+          "status": "সম্পন্ন",
+          "institution": "আরবি ভাষা ইনস্টিটিউট, ইসলামিক ইউনিভার্সিটি অব মদিনা",
+          "degree": "অনারব শিক্ষার্থীদের জন্য আরবি ভাষা ডিপ্লোমা",
+          "desc": "ধ্রুপদী আরবি ব্যাকরণ, ভাষাতত্ত্ব, অলংকারশাস্ত্র ও একাডেমিক পাঠে দুই সেমিস্টারের নিবিড় একাডেমিক পাঠ্যক্রম সম্পন্ন করেছি।"
+        }
+      }
+    },
+    {
+      "slug": "higher-secondary-certificate-alim-science-track",
+      "when": "2019 to 2021",
+      "current": false,
+      "institution": "Ta’mirul Millat Kamil Madrasah, Tongi, Gazipur",
+      "degree": "Higher Secondary Certificate (Alim) – Science Track",
+      "summary": "Graduated with GPA 5.00/5.00, studying Physics, Chemistry, and Higher Mathematics.",
+      "topics": [
+        "Higher Mathematics",
+        "Physics",
+        "Chemistry",
+        "Science Fundamentals"
+      ],
+      "translations": {
+        "ar": {
+          "when": "2019 إلى 2021",
+          "status": "مكتمل",
+          "institution": "مدرسة تعمير الملة كامل، تونغي، غازيبور",
+          "degree": "الشهادة الثانوية العليا (عالم)، القسم العلمي",
+          "desc": "تخرجت بمعدل 5.00 من 5.00، ودرست الفيزياء والكيمياء والرياضيات المتقدمة."
+        },
+        "bn": {
+          "when": "২০১৯ থেকে ২০২১",
+          "status": "সম্পন্ন",
+          "institution": "তা’মীরুল মিল্লাত কামিল মাদ্রাসা, টঙ্গী, গাজীপুর",
+          "degree": "আলিম (এইচএসসি সমমান), বিজ্ঞান বিভাগ",
+          "desc": "জিপিএ ৫.০০ পেয়ে পাস করেছি। পড়েছি পদার্থবিজ্ঞান, রসায়ন ও উচ্চতর গণিত।"
+        }
+      }
+    },
+    {
+      "slug": "secondary-school-certificate-dakhil-science-track",
+      "when": "2017 to 2019",
+      "current": false,
+      "institution": "Setabgonj Kamil Madrasah, Dinajpur",
+      "degree": "Secondary School Certificate (Dakhil) – Science Track",
+      "summary": "Graduated with GPA 5.00/5.00, science track.",
+      "topics": [
+        "General Science",
+        "Mathematics",
+        "Secondary Foundations"
+      ],
+      "translations": {
+        "ar": {
+          "when": "2017 إلى 2019",
+          "status": "مكتمل",
+          "institution": "مدرسة سيتابغنج كامل، ديناجبور",
+          "degree": "الشهادة الثانوية (داخل)، القسم العلمي",
+          "desc": "تخرجت بمعدل 5.00 من 5.00."
+        },
+        "bn": {
+          "when": "২০১৭ থেকে ২০১৯",
+          "status": "সম্পন্ন",
+          "institution": "সেতাবগঞ্জ কামিল মাদ্রাসা, দিনাজপুর",
+          "degree": "দাখিল (এসএসসি সমমান), বিজ্ঞান বিভাগ",
+          "desc": "জিপিএ ৫.০০ পেয়ে পাস করেছি।"
+        }
+      }
+    }
+  ],
+  "certifications": [
+    {
+      "slug": "complete-web-development-course",
+      "title": "Complete Web Development Course",
+      "issuer": "Programming Hero",
+      "type": "Professional Full-Stack Certification",
+      "year": "2026",
+      "credentialId": "WEB12-3517",
+      "verificationUrl": "https://drive.google.com/file/d/1TXbu_27BV0e6ttHZ5iOIk0iH6GrYfZYi/view?usp=sharing",
+      "skills": [
+        "React",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "REST APIs",
+        "Full-Stack"
+      ]
+    },
+    {
+      "slug": "master-html-and-css-by-building-real-world-projects",
+      "title": "Master HTML and CSS by Building Real-World Projects",
+      "issuer": "Udemy",
+      "type": "Course Completion",
+      "year": "2025",
+      "credentialId": "UC-a15ae6ed-80b0-4d97-a5e9-2151cab255d4",
+      "verificationUrl": "https://www.udemy.com/certificate/UC-a15ae6ed-80b0-4d97-a5e9-2151cab255d4/",
+      "skills": [
+        "HTML5",
+        "CSS3",
+        "Responsive Design",
+        "Flexbox & Grid",
+        "UI Layouts"
+      ]
+    },
+    {
+      "slug": "master-git-and-github-beginner-to-expert",
+      "title": "Master Git and GitHub - Beginner to Expert",
+      "issuer": "Udemy",
+      "type": "Course Completion",
+      "year": "2024",
+      "credentialId": "UC-b1ec25ee-3cce-4c6c-b922-efda23d0fc13",
+      "verificationUrl": "https://www.udemy.com/certificate/UC-b1ec25ee-3cce-4c6c-b922-efda23d0fc13/",
+      "skills": [
+        "Git",
+        "GitHub",
+        "Version Control",
+        "Branching & Merging"
+      ]
+    },
+    {
+      "slug": "vscode-shortcuts-extensions-for-web-developer",
+      "title": "VScode shortcuts & Extensions for Web Developer",
+      "issuer": "Udemy",
+      "type": "Course Completion",
+      "year": "2024",
+      "credentialId": "UC-827bbc34-b709-4213-bbc0-3dc50b8c6b33",
+      "verificationUrl": "https://www.udemy.com/certificate/UC-827bbc34-b709-4213-bbc0-3dc50b8c6b33/",
+      "skills": [
+        "VS Code",
+        "Productivity",
+        "Code Extensions",
+        "Developer Tooling"
+      ]
+    },
+    {
+      "slug": "spreadsheets-for-beginners-using-google-sheets",
+      "title": "Spreadsheets for Beginners using Google Sheets",
+      "issuer": "Bangladeshi Students Community, Islamic University of Madinah",
+      "type": "Course Completion",
+      "year": "2025",
+      "credentialId": null,
+      "verificationUrl": "https://drive.google.com/file/d/1r8K7y5FjHu3nPL9AxtILtfgzrNnhuu6O/view?usp=sharing",
+      "skills": [
+        "Google Sheets",
+        "Data Organization",
+        "Spreadsheet Formulas",
+        "Productivity"
+      ]
+    }
+  ],
+  "skills": [
+    {
+      "slug": "frontend",
+      "name": "Frontend",
+      "description": "Component architecture, reactive state, responsive layouts, and performance.",
+      "items": [
+        {
+          "name": "React 19",
+          "description": "Component lifecycles, custom hooks, context state management, and optimized render trees.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "movie-explorer",
+            "online-game-library",
+            "personal-app-store",
+            "madinah-prep",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "TypeScript",
+          "description": "Strict type safety, generic interfaces, API payload validation, and monorepo sharing.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "madinah-prep",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "JavaScript (ES6+)",
+          "description": "Asynchronous event loops, closures, functional array methods, and modern syntax.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "movie-explorer",
+            "online-game-library",
+            "personal-app-store",
+            "madinah-prep",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "Next.js 16",
+          "description": "App Router architecture, React Server Components, streaming hydration, and multilingual routing.",
+          "learning": false,
+          "projectSlugs": [
+            "eta-digital-education-platform"
+          ]
+        },
+        {
+          "name": "Tailwind CSS v4",
+          "description": "Utility-first styling, CSS theme tokens, responsive layouts, and custom variant design.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "movie-explorer",
+            "online-game-library",
+            "personal-app-store",
+            "madinah-prep"
+          ]
+        },
+        {
+          "name": "Vite",
+          "description": "Fast HMR, Rollup chunk splitting, module resolution, and asset optimization.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "movie-explorer",
+            "online-game-library",
+            "personal-app-store",
+            "madinah-prep",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "React Router",
+          "description": "Declarative client routing, nested layouts, scroll restoration, and navigation state.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "digital-life-lessons",
+            "export-import-project",
+            "online-game-library",
+            "personal-app-store",
+            "madinah-prep",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "Framer Motion",
+          "description": "Declarative animation, layout transitions, spring physics, and reduced-motion handling.",
+          "learning": false,
+          "projectSlugs": []
+        },
+        {
+          "name": "HTML5 & Semantic Web",
+          "description": "Semantic landmarks, accessible heading hierarchy, and structured document markup.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "movie-explorer"
+          ]
+        },
+        {
+          "name": "DaisyUI",
+          "description": "Tailwind component primitives, accessible modal dialogs, and customizable themes.",
+          "learning": false,
+          "projectSlugs": [
+            "personal-app-store"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "backend",
+      "name": "Backend",
+      "description": "REST API design, authentication pipelines, request validation, and server logic.",
+      "items": [
+        {
+          "name": "Node.js",
+          "description": "Event-driven server runtime, stream processing, filesystem utilities, and process lifecycle.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "Express.js",
+          "description": "Modular routing, centralized error handlers, security middleware, and rate limiting.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "REST APIs",
+          "description": "Stateless endpoints, standard HTTP status codes, query filtering, and consistent payload envelopes.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "movie-explorer"
+          ]
+        },
+        {
+          "name": "JWT Authentication",
+          "description": "Cryptographic token issuance, claims verification, bearer middleware, and refresh workflows.",
+          "learning": false,
+          "projectSlugs": [
+            "life-os",
+            "report-bd",
+            "export-import-project"
+          ]
+        },
+        {
+          "name": "Zod Validation",
+          "description": "Type-safe request schema validation, input sanitization, and automatic TypeScript inference.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "Node Test Runner",
+          "description": "Zero-dependency native test harness powering 169 automated unit and integration tests.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "database",
+      "name": "Database",
+      "description": "Document databases, cloud auth providers, payment APIs, and edge deployment.",
+      "items": [
+        {
+          "name": "MongoDB Atlas",
+          "description": "Document modeling, compound indexing, aggregation pipelines, and revision tracking.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project"
+          ]
+        },
+        {
+          "name": "Firebase Auth",
+          "description": "Zero-trust token verification via Admin SDK, multi-provider OAuth, and session gating.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "digital-life-lessons",
+            "export-import-project",
+            "online-game-library",
+            "personal-app-store"
+          ]
+        },
+        {
+          "name": "Mongoose ODM",
+          "description": "Schema definition, validation middleware, compound indexing, and population.",
+          "learning": false,
+          "projectSlugs": [
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "eta-digital-education-platform"
+          ]
+        },
+        {
+          "name": "Stripe API",
+          "description": "Payment intent creation, checkout sessions, and webhook signature verification.",
+          "learning": false,
+          "projectSlugs": [
+            "digital-life-lessons"
+          ]
+        },
+        {
+          "name": "Vercel Platform",
+          "description": "Continuous deployment, preview deployments, environment isolation, and edge routing.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "movie-explorer"
+          ]
+        },
+        {
+          "name": "PostgreSQL",
+          "description": "Relational data modeling, foreign keys, SQL joins, and transaction boundaries.",
+          "learning": true,
+          "projectSlugs": []
+        }
+      ]
+    },
+    {
+      "slug": "tools",
+      "name": "Tools",
+      "description": "Version control, monorepo tooling, containerization, and automated code quality.",
+      "items": [
+        {
+          "name": "Git",
+          "description": "Feature branching, atomic conventional commits, merge conflict resolution, and history hygiene.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "movie-explorer",
+            "online-game-library",
+            "personal-app-store",
+            "madinah-prep",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "GitHub",
+          "description": "Repository management, automated CI/CD workflows, issue tracking, and code reviews.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "digital-life-lessons",
+            "export-import-project",
+            "movie-explorer",
+            "online-game-library",
+            "personal-app-store",
+            "madinah-prep",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "Turborepo",
+          "description": "High-performance monorepo build pipelines, package dependency graphs, and workspace caching.",
+          "learning": false,
+          "projectSlugs": [
+            "eta-digital-education-platform"
+          ]
+        },
+        {
+          "name": "Docker",
+          "description": "Multi-stage container builds, environment parity, and Dockerfile composition.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "VS Code",
+          "description": "Debugging configurations, workspace settings, extension tooling, and terminal workflows.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os"
+          ]
+        },
+        {
+          "name": "npm & pnpm",
+          "description": "Multi-package workspaces, dependency resolution, lockfile synchronization, and scripts.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "Postman",
+          "description": "API endpoint testing, authorization header automation, payload assertions, and documentation.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os"
+          ]
+        },
+        {
+          "name": "ESLint & Prettier",
+          "description": "Automated static analysis, code style enforcement, and syntax error prevention.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "madinah-prep",
+            "communication-system"
+          ]
+        },
+        {
+          "name": "Chrome DevTools",
+          "description": "Network throttling, accessibility tree inspection, DOM profiling, and console debugging.",
+          "learning": false,
+          "projectSlugs": [
+            "report-bd",
+            "eta-digital-education-platform",
+            "life-os",
+            "movie-explorer"
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "learning",
+      "name": "Learning",
+      "description": "Active study topics, emerging technologies, defensive security, and AI integrations.",
+      "items": [
+        {
+          "name": "Next.js App Router & RAG AI",
+          "description": "Server components, streaming responses, cosine vector retrieval, and prompt bounding.",
+          "learning": true,
+          "projectSlugs": [
+            "eta-digital-education-platform"
+          ]
+        },
+        {
+          "name": "Docker & Containerization",
+          "description": "Container lifecycles, Docker Compose orchestration, and multi-stage container optimization.",
+          "learning": true,
+          "projectSlugs": [
+            "report-bd"
+          ]
+        },
+        {
+          "name": "Prompt Engineering & AI Integrations",
+          "description": "Structured few-shot prompts, chain-of-thought system instructions, and tool calling with LLMs.",
+          "learning": true,
+          "projectSlugs": []
+        },
+        {
+          "name": "OWASP Top 10 Security Awareness",
+          "description": "Preventing injection attacks, broken access control, SSRF, and sensitive data exposure.",
+          "learning": true,
+          "projectSlugs": []
+        },
+        {
+          "name": "Linux & Shell Scripting",
+          "description": "Bash automation, Unix permissions, process management, and remote server administration.",
+          "learning": true,
+          "projectSlugs": []
+        },
+        {
+          "name": "OSINT & Defensive Security",
+          "description": "Public intelligence gathering, attack surface minimization, and credential hygiene practices.",
+          "learning": true,
+          "projectSlugs": []
+        }
+      ]
+    }
+  ],
+  "focus": [
+    {
+      "title": "Full Stack MERN Development",
+      "description": "Building full-stack web apps with MongoDB, Express.js, React and Node.js.",
+      "topics": [
+        "React 19",
+        "Node.js",
+        "Express.js",
+        "MongoDB",
+        "Docker",
+        "REST APIs"
+      ]
+    },
+    {
+      "title": "AI Engineering",
+      "description": "Learning prompt engineering, LLM integration, AI APIs, and practical AI-powered application development.",
+      "topics": [
+        "Prompt Engineering",
+        "LLM Integration",
+        "AI Agents",
+        "OpenAI & Claude APIs"
+      ]
+    },
+    {
+      "title": "Cybersecurity & OSINT",
+      "description": "Developing skills in web security, secure coding, penetration testing fundamentals, and OSINT methodologies.",
+      "topics": [
+        "Web Security",
+        "OWASP Top 10",
+        "Penetration Testing",
+        "OSINT Frameworks"
+      ]
+    },
+    {
+      "title": "Open Source",
+      "description": "Publishing projects publicly, improving documentation, and contributing to the open-source ecosystem whenever the work fits my skills.",
+      "topics": [
+        "GitHub Workflows",
+        "Documentation",
+        "Code Reviews",
+        "Issue Triage"
+      ]
+    }
+  ]
+}
