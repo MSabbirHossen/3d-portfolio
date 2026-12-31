@@ -2,8 +2,8 @@
 
 **Document ID:** PORTFOLIO-STATUS-001  
 **Last Updated:** 2027-01-01  
-**Current Phase:** Phase 1 — Finish the foundation  
-**Overall Status:** Phase 0 done. Phase 1 reopened: it was marked done on 2026-10-13 with tasks and gate items still missing.  
+**Current Phase:** Phase 4 — Public launch  
+**Overall Status:** Release 1 is built and tested on `feat/public-launch`. It is not deployed yet, and the owner has not approved the gates.
 **Plan:** `docs/IMPLEMENTATION_PLAN.md` v2.0 (order changed by ADR 0003)
 
 ---
@@ -13,10 +13,10 @@
 | Phase | Title | Status | Notes |
 |---|---|---|---|
 | **0** | Audit | **Done** | Commits `6d68774` to `5ba79dd`. Describes the existing site as of 2026-10-13 |
-| **1** | Finish the foundation | **In progress** | `6b06de1` to `d938101` delivered part of it. Gate G1 not passed |
-| **2** | Content and public pages | Not started | Waits for G1 |
-| **3** | The 3D hero | Not started | Waits for G2; art direction may start earlier |
-| **4** | Public launch | Not started | Waits for G3 |
+| **1** | Finish the foundation | **Built** | Gate G1 waits for owner approval |
+| **2** | Content and public pages | **Built** | Gate G2 waits for the owner to confirm the content |
+| **3** | The 3D hero | **Built** | Still to do: measure on a real mid-range phone |
+| **4** | Public launch | **In progress** | Vercel deployment and owner approval remain |
 | **5** | Database, login and security | Not started | Waits for G4 and the owner's accounts |
 | **6** | Projects and media CMS | Not started | Waits for G5 |
 | **7** | Remaining CMS and contact inbox | Not started | Waits for G6 |
@@ -45,30 +45,73 @@
 | Task ID | Description | Status | Commit | Verification Evidence |
 |---|---|---|---|---|
 | **IMP-P1-01** | Next.js App Router, strict TypeScript, Tailwind CSS, .env.example, .gitignore | **Done** | `6b06de1` | `npm run build` & `npm run typecheck` pass with zero errors |
-| **IMP-P1-02** | UI primitives (`Button`, `Badge`, `Card`, `Input`, `Textarea`), `Navbar`, `Footer`, `Container` | **Partly done** | `a929ad3` | Components exist. The approved tokens and light theme are missing; see `IMP-P1-08` and `-09` |
+| **IMP-P1-02** | UI primitives (`Button`, `Badge`, `Card`, `Input`, `Textarea`), `Navbar`, `Footer`, `Container` | **Done** | `a929ad3`, `987d77d` | Restyled with the brief's tokens |
 | **IMP-P1-03** | Domain services, repository interfaces, Zod schemas, API error/response envelopes, ADR 0002 | **Done** | `d99681e` | GET `/api/v1/projects` endpoint and domain publication tests pass |
 | **IMP-P1-04** | Testing infrastructure with Vitest, jsdom, React Testing Library, starter test suite | **Done** | `d938101` | 11 unit tests passing across 3 test files; `npm test` exit code 0 |
-| **IMP-P1-05** | CI, Playwright smoke test, formatting check | Not started | — | No `.github/` folder; Playwright and Prettier are not installed |
-| **IMP-P1-06** | 404, error and loading screens, skip link, default metadata | Not started | — | Only basic metadata exists |
-| **IMP-P1-07** | Upgrade Next.js and other flagged packages | Not started | — | `npm audit` on 2027-01-01: 3 critical, 3 high, 8 moderate. Includes `next` 16.4.0 |
-| **IMP-P1-08** | Apply the design brief's tokens | Not started | — | Code uses sky blue and `#090d16`; the brief sets violet, cyan and `#09090F` |
-| **IMP-P1-09** | Light, dark and system themes | Not started | — | The layout is fixed to dark |
-| **IMP-P1-10** | Remove links to missing pages | Not started | — | `/projects`, `/skills`, `/certifications`, `/experience`, `/contact` and `/admin/login` do not exist |
-| **IMP-P1-11** | Public API path and owner UID variable name | Not started | — | Endpoint is still `/api/v1/projects` |
+| **IMP-P1-05** | CI, Playwright smoke test, formatting check | **Done** | `b408c6e` | `.github/workflows/ci.yml`: format, lint, types, unit tests, audit, build, browser tests |
+| **IMP-P1-06** | 404, error and loading screens, skip link, default metadata | **Done** | `0bb8b22` | No loading screen on purpose: every page is static, and a root one hid all content without JavaScript |
+| **IMP-P1-07** | Upgrade Next.js and other flagged packages | **Done** | `ec2da59` | `npm audit`: 0 |
+| **IMP-P1-08** | Apply the design brief's tokens | **Done** | `987d77d`, `fa33a54` | Tailwind had never compiled (the built CSS was 338 bytes). Dark buttons use `#7C3AED`, because white on `#8B5CF6` is only 4.2:1 |
+| **IMP-P1-09** | Light, dark and system themes | **Done** | `0eeb0f4` | Browser test: choice is kept and applied before scripts run |
+| **IMP-P1-10** | Remove links to missing pages | **Done** | `0bb8b22` | Browser test visits every internal link |
+| **IMP-P1-11** | Public API path and owner UID variable name | **Done** | `95fc0b6` | `/api/v1/public/projects` |
+
+### Phases 2 to 4 — Release 1
+
+| Task ID | Description | Status | Commit | Verification Evidence |
+|---|---|---|---|---|
+| **IMP-P2-01** | Content sync script | **Done** | `5c565c7` | `content:check` passes |
+| **IMP-P2-02** | Reconciliation report | **Needs the owner** | — | `docs/CONTENT_RECONCILIATION.md` |
+| **IMP-P2-03** | Services for every content type | **Done** | `e0dd368` | 8 unit tests |
+| **IMP-P2-04** | Screenshots and resume | **Done** | `74db7df` | Unit test checks that every file exists |
+| **IMP-P2-05** | Header, menu, footer | **Done** | `0bb8b22` | Keyboard and touch tests |
+| **IMP-P2-06** | Homepage | **Done** | `fc25f31` | Readable without JavaScript (tested) |
+| **IMP-P2-07** | `/projects` | **Done** | `98737a0` | Filters survive Back (tested) |
+| **IMP-P2-08** | Case studies | **Done** | `de1c196` | 10 pages; unknown slug returns 404 |
+| **IMP-P2-09** | About, skills, experience, education | **Done** | `bd21018` | Browser and accessibility tests |
+| **IMP-P2-10** | Certificates | **Done** | `cb76d90` | Internal links tested; the external certificate links were not opened |
+| **IMP-P2-11** | Résumé | **Done** | `6c57c44` | PDF download tested |
+| **IMP-P2-12** | Contact and privacy | **Done** | `7ea8c63` | WhatsApp and email links tested |
+| **IMP-P2-13** | Metadata, sitemap, structured data | **Done** | `d669a83` | Lighthouse SEO 100 |
+| **IMP-P3-01** | Hero direction | **Chosen without the owner** | — | The owner asked for an end-to-end build, so one direction was built: Life OS taken apart |
+| **IMP-P3-02** | 3D packages | **Done** | `c1ca559` | Three.js and React Three Fiber. Drei is not used: the scene does not need it |
+| **IMP-P3-03** | Scene | **Done** | `c1ca559` | All geometry is made in code; no third-party model or licence |
+| **IMP-P3-04** | Still image | **Done** | `c1ca559` | About 51 KB per theme; layout shift 0 |
+| **IMP-P3-05** | Pointer and ambient movement | **Done** | `c1ca559` | No React state per frame |
+| **IMP-P3-06** | Fallbacks | **Done** | `c1ca559` | Reduced motion, data saver, no WebGL, failed load and lost context are tested |
+| **IMP-P3-07** | Performance | **Partly done** | `c1ca559` | Lab results below. Not measured on a real phone |
+| **IMP-P4-01** | Journey tests | **Done** | `fe3a502` | 94 browser tests pass on desktop and mobile sizes |
+| **IMP-P4-02** | Accessibility | **Partly done** | `fe3a502` | axe finds nothing in either theme. No test with a real screen reader yet |
+| **IMP-P4-03** | Performance and SEO | **Done** | — | Below |
+| **IMP-P4-04** | Security headers and scans | **Done** | `1ffcb92` | `npm audit` 0. Pattern search of tracked files found no keys. The policy allows inline scripts, because static pages cannot carry nonces |
+| **IMP-P4-05** | Rerun the content script | **Done** | — | `content:check` passes |
+| **IMP-P4-06** | Vercel preview | **Not started** | — | Project import is next |
+| **IMP-P4-07** | Production deployment and rollback test | **Not started** | — | After `IMP-P4-06` |
+| **IMP-P4-08** | Relationship with the existing site | **Needs the owner** | — | ADR 0004 is a proposal |
 
 ---
 
 ## Checks run on 2027-01-01
 
-Run on commit `d3d676e` with Node 24.22.3 after `npm ci`.
+On `feat/public-launch`, with Node 24.22.3 and Google Chrome on a Mac.
 
 | Check | Result |
 |---|---|
-| `npm run lint` | Passed |
-| `npm run typecheck` | Passed |
-| `npm test` | Passed, 11 of 11 |
-| `npm run build` | First run stopped with a security warning about Next.js 16.4.0. Second run passed |
-| `npm audit` | 14 vulnerable packages |
+| Format, lint, types, build | Passed |
+| `npm test` | 23 of 23 |
+| `npm run test:e2e` | 94 passed, 2 skipped (each applies to one screen size only) |
+| `npm audit` | 0 vulnerabilities |
+
+Lighthouse 13.9.1 on the local production build. Single runs, so expect small changes between runs.
+
+| Page | Performance | Accessibility | Best practices | SEO |
+|---|---|---|---|---|
+| `/` mobile | 98 | 100 | 100 | 100 |
+| `/` desktop | 100 | 100 | 100 | 100 |
+| `/projects` mobile | 97 | 100 | 100 | 100 |
+| `/projects/report-bd` mobile | 99 | 100 | 100 | 100 |
+
+The mobile score was 81 until 3D on touch devices was made to wait for the first scroll or tap. The 3D code is about 246 KB compressed and loads only on the homepage.
 
 ---
 
@@ -78,10 +121,10 @@ Run on commit `d3d676e` with Node 24.22.3 after `npm ci`.
 - [x] UI components and responsive layout shell.
 - [x] Service and repository layer with Zod validation (ADR 0002).
 - [x] Unit tests running.
-- [ ] No unexplained critical or high advisories.
-- [ ] Design tokens match the brief.
-- [ ] Light and dark themes work.
-- [ ] No broken links.
-- [ ] 404, error and loading screens.
+- [x] No unexplained critical or high advisories.
+- [x] Design tokens match the brief, except the button violet noted above.
+- [x] Light and dark themes work.
+- [x] No broken internal links.
+- [x] 404 and error screens. No loading screen, for the reason above.
 - [ ] CI passes from a fresh clone.
 - [ ] Owner approval.
