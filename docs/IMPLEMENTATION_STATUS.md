@@ -126,5 +126,5 @@ The mobile score was 81 until 3D on touch devices was made to wait for the first
 - [x] Light and dark themes work.
 - [x] No broken internal links.
 - [x] 404 and error screens. No loading screen, for the reason above.
-- [ ] CI passes from a fresh clone.
+- [x] CI passes from a fresh clone (run 53053887394).
 - [ ] Owner approval.
