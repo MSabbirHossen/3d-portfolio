@@ -9,7 +9,7 @@ export class ProjectService {
    * Public query: Returns ONLY published projects. Drafts are never leaked.
    */
   async getPublicProjects(
-    filter?: Omit<ProjectFilter, "status">
+    filter?: Omit<ProjectFilter, "status">,
   ): Promise<{ items: Project[]; total: number }> {
     return this.repo.findMany({
       ...filter,
@@ -31,9 +31,7 @@ export class ProjectService {
   /**
    * Admin query: Returns all projects with optional status filter.
    */
-  async getAdminProjects(
-    filter?: ProjectFilter
-  ): Promise<{ items: Project[]; total: number }> {
+  async getAdminProjects(filter?: ProjectFilter): Promise<{ items: Project[]; total: number }> {
     return this.repo.findMany(filter);
   }
 

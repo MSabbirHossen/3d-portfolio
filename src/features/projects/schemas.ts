@@ -2,6 +2,16 @@ import { z } from "zod";
 
 export const projectStatusSchema = z.enum(["draft", "published", "archived"]);
 
+/** One screenshot at two widths, for srcset. */
+const screenshotSchema = z.object({ small: z.string(), large: z.string() });
+
+export const projectImagesSchema = z.object({
+  alt: z.string().min(5),
+  light: screenshotSchema,
+  dark: screenshotSchema.nullable(),
+  share: z.string(),
+});
+
 export const projectSchema = z.object({
   id: z.string(),
   slug: z
@@ -27,7 +37,11 @@ export const projectSchema = z.object({
   apiEndpoints: z.array(z.string()).default([]),
   githubUrl: z.string().url(),
   liveUrl: z.string().url().optional().nullable(),
-  coverMediaUrl: z.string().optional().nullable(),
+  /** One plain sentence or two on how it was built. */
+  build: z.string().optional(),
+  highlights: z.array(z.string()).optional(),
+  stage: z.enum(["in-progress", "completed"]).optional(),
+  images: projectImagesSchema.optional(),
   createdAt: z.string().datetime().optional(),
   updatedAt: z.string().datetime().optional(),
 });

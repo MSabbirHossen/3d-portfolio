@@ -17,7 +17,7 @@ export class AppError extends Error {
     message: string,
     code: ErrorCode = "INTERNAL_SERVER_ERROR",
     statusCode = 500,
-    details?: unknown
+    details?: unknown,
   ) {
     super(message);
     this.name = "AppError";

@@ -16,7 +16,7 @@ export interface ApiResponse<T = unknown> {
 export function apiSuccess<T>(
   data: T,
   meta?: Record<string, unknown>,
-  status = 200
+  status = 200,
 ): NextResponse<ApiResponse<T>> {
   return NextResponse.json(
     {
@@ -24,7 +24,7 @@ export function apiSuccess<T>(
       data,
       ...(meta ? { meta } : {}),
     },
-    { status }
+    { status },
   );
 }
 
@@ -39,7 +39,7 @@ export function apiError(error: unknown): NextResponse<ApiResponse> {
           ...(error.details ? { details: error.details } : {}),
         },
       },
-      { status: error.statusCode }
+      { status: error.statusCode },
     );
   }
 
@@ -53,12 +53,11 @@ export function apiError(error: unknown): NextResponse<ApiResponse> {
           details: error.flatten().fieldErrors,
         },
       },
-      { status: 422 }
+      { status: 422 },
     );
   }
 
-  const message =
-    error instanceof Error ? error.message : "Internal server error";
+  const message = error instanceof Error ? error.message : "Internal server error";
 
   return NextResponse.json(
     {
@@ -68,6 +67,6 @@ export function apiError(error: unknown): NextResponse<ApiResponse> {
         message,
       },
     },
-    { status: 500 }
+    { status: 500 },
   );
 }
