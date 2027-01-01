@@ -131,7 +131,7 @@ const projects = portfolioData.projects.map((project) => {
 const info = portfolioData.personalInfo;
 const content = {
   source: {
-    repository: "https://github.com/MSabbirHossen/MSabbirHossen.github.io",
+    repository: "https://github.com/sabb1rhossen/sabb1rhossen.github.io",
     commit: git("log", "-1", "--format=%H", "--", ...TRACKED),
   },
   profile: {

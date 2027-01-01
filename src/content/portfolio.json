@@ -1,6 +1,6 @@
 {
   "source": {
-    "repository": "https://github.com/MSabbirHossen/MSabbirHossen.github.io",
+    "repository": "https://github.com/sabb1rhossen/sabb1rhossen.github.io",
     "commit": "065ac632acaf89ca9ade1a7e34fe24732e59c5ab"
   },
   "profile": {
@@ -83,8 +83,8 @@
     },
     {
       "name": "GitHub",
-      "handle": "MSabbirHossen",
-      "href": "https://github.com/MSabbirHossen"
+      "handle": "sabb1rhossen",
+      "href": "https://github.com/sabb1rhossen"
     },
     {
       "name": "Telegram",
@@ -225,7 +225,7 @@
         "POST /api/v1/invitations/:token/accept - Accept organization invitation and provision member roles",
         "GET /api/v1/organization/audit-events - Query immutable administrative audit trail with tenant isolation and metadata redaction"
       ],
-      "githubUrl": "https://github.com/MSabbirHossen/personalreport",
+      "githubUrl": "https://github.com/sabb1rhossen/personalreport",
       "liveUrl": "https://personalreport-iota.vercel.app/",
       "images": {
         "alt": "BPS Report home screen: a green dashboard with a monthly calendar and progress bars",
@@ -341,7 +341,7 @@
         "POST /api/v1/ai/chat - Context-bounded educational RAG assistant for lessons",
         "GET /api/v1/audit-logs - Query immutable administrative and security audit trail"
       ],
-      "githubUrl": "https://github.com/MSabbirHossen/ETA",
+      "githubUrl": "https://github.com/sabb1rhossen/ETA",
       "liveUrl": "https://eta-web-omega.vercel.app/",
       "images": {
         "alt": "ETA landing page: a blue banner reading Learn a skill you can use",
@@ -444,7 +444,7 @@
         "One-click JSON export for complete user data ownership and backup."
       ],
       "apiEndpoints": [],
-      "githubUrl": "https://github.com/MSabbirHossen/Life-OS",
+      "githubUrl": "https://github.com/sabb1rhossen/Life-OS",
       "liveUrl": "https://life-os-lime-pi.vercel.app",
       "images": {
         "alt": "Life OS today screen with prayer times, spending and habit cards",
@@ -533,8 +533,8 @@
         "Light, dark and system themes, with right-to-left layout for Arabic."
       ],
       "apiEndpoints": [],
-      "githubUrl": "https://github.com/MSabbirHossen/Madinah-Prep",
-      "liveUrl": "https://msabbirhossen.github.io/Madinah-Prep/",
+      "githubUrl": "https://github.com/sabb1rhossen/Madinah-Prep",
+      "liveUrl": "https://sabb1rhossen.github.io/Madinah-Prep/",
       "images": {
         "alt": "Madinah Prep dashboard: overall progress and a progress bar for each category",
         "light": {
@@ -614,7 +614,7 @@
         "Push notifications that carry no message content. Delivery to phones is not switched on yet."
       ],
       "apiEndpoints": [],
-      "githubUrl": "https://github.com/MSabbirHossen/communication-system",
+      "githubUrl": "https://github.com/sabb1rhossen/communication-system",
       "liveUrl": null,
       "images": {
         "alt": "Communication System welcome screen: Private messaging, end to end",
@@ -714,7 +714,7 @@
         "DELETE /api/auth/me - Delete your own account",
         "GET /api/auth/admin/users - List users for admin review"
       ],
-      "githubUrl": "https://github.com/MSabbirHossen/Digital-Life-Lessons",
+      "githubUrl": "https://github.com/sabb1rhossen/Digital-Life-Lessons",
       "liveUrl": "https://digital-life-lessons-client.vercel.app/",
       "images": {
         "alt": "Digital Life Lessons home screen",
@@ -800,7 +800,7 @@
         "Site-wide analytics for admins."
       ],
       "apiEndpoints": [],
-      "githubUrl": "https://github.com/MSabbirHossen/export-import-project",
+      "githubUrl": "https://github.com/sabb1rhossen/export-import-project",
       "liveUrl": "https://import-export-hub-client.vercel.app/",
       "images": {
         "alt": "ImportHub home screen",
@@ -879,7 +879,7 @@
         "GET https://api.tvmaze.com/search/shows?q=:query - Search shows by query",
         "GET https://api.tvmaze.com/shows/:id?embed[]=cast&embed[]=episodes - Fetch show details with cast and episodes"
       ],
-      "githubUrl": "https://github.com/MSabbirHossen/movieExplorer",
+      "githubUrl": "https://github.com/sabb1rhossen/movieExplorer",
       "liveUrl": "https://movieexplorer-pink.vercel.app",
       "images": {
         "alt": "MovieExplorer home screen",
@@ -947,7 +947,7 @@
         "Official cover artwork for every game"
       ],
       "apiEndpoints": [],
-      "githubUrl": "https://github.com/MSabbirHossen/Online-Game-Library",
+      "githubUrl": "https://github.com/sabb1rhossen/Online-Game-Library",
       "liveUrl": "https://online-game-library.web.app/",
       "images": {
         "alt": "GameHub home screen",
@@ -1016,7 +1016,7 @@
       ],
       "features": [],
       "apiEndpoints": [],
-      "githubUrl": "https://github.com/MSabbirHossen/Personal_App-Store_Authentication",
+      "githubUrl": "https://github.com/sabb1rhossen/Personal_App-Store_Authentication",
       "liveUrl": "https://personal-app-store-89cac.web.app/",
       "images": {
         "alt": "Personal App Store home screen",
