@@ -6,8 +6,8 @@
 **Status:** Approved architecture / proposed implementation specification  
 **Owner:** Md. Sabbir Hossen  
 **Delivery model:** Phased, AI-assisted development with human approval gates  
-**Baseline site:** https://msabbirhossen.github.io/  
-**Baseline source:** https://github.com/MSabbirHossen/MSabbirHossen.github.io  
+**Baseline site:** https://sabb1rhossen.github.io/  
+**Baseline source:** https://github.com/sabb1rhossen/sabb1rhossen.github.io  
 
 > This is an implementation specification, not a claim that the existing repository has been audited. Before changing existing content, the implementation agent MUST inspect the repository, document actual fields and assets, and create an approved migration inventory. Versions below are technology choices; install current compatible stable releases after checking official compatibility and locking dependencies.
 
@@ -274,7 +274,7 @@ All collections: `_id: ObjectId`, `createdAt`, `updatedAt` where appropriate. Fo
   "categoryIds": [],
   "techSkillIds": [],
   "features": ["Dashboard", "Habit tracking"],
-  "repositoryUrl": "https://github.com/MSabbirHossen/Life-OS",
+  "repositoryUrl": "https://github.com/sabb1rhossen/Life-OS",
   "demoUrl": null,
   "coverAssetId": null,
   "featured": true,
@@ -729,7 +729,7 @@ Stop before production migration or deployment; report blockers honestly.
 ### 14.4 Phase-0 audit prompt
 ```text
 Audit my existing portfolio repository at
-https://github.com/MSabbirHossen/MSabbirHossen.github.io and the checked-out
+https://github.com/sabb1rhossen/sabb1rhossen.github.io and the checked-out
 workspace. Do not make changes initially. Produce:
 1. Directory and architecture inventory.
 2. Public routes/components and data sources.

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   description:
     "Personal portfolio and technical case studies of Md. Sabbir Hossen — Full-stack developer building AI-assisted, security-conscious web applications.",
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL || "https://msabbirhossen.github.io"
+    process.env.NEXT_PUBLIC_SITE_URL || "https://sabb1rhossen.github.io"
   ),
   icons: {
     icon: "/favicon.svg",

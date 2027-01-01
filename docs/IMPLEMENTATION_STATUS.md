@@ -31,7 +31,7 @@
 
 | Task ID | Description | Status | Commit | Verification Evidence |
 |---|---|---|---|---|
-| **IMP-P0-01** | Inspect legacy repository, log branch, commit, directory structure, runtime | **Done** | `719583a` | Cloned `MSabbirHossen.github.io` commit `db32ec579b7af695ee785ed38f2c23541ae8e2ab`, analyzed in `docs/AUDIT.md` |
+| **IMP-P0-01** | Inspect legacy repository, log branch, commit, directory structure, runtime | **Done** | `719583a` | Cloned `sabb1rhossen.github.io` commit `db32ec579b7af695ee785ed38f2c23541ae8e2ab`, analyzed in `docs/AUDIT.md` |
 | **IMP-P0-02** | Enumerate legacy routes, components, and interactive dependencies | **Done** | `719583a` | Component matrix & route analysis documented in `docs/AUDIT.md` |
 | **IMP-P0-03** | Extract all source records and media assets into structured catalog | **Done** | `babdc0c` | 97 content & asset records cataloged in `docs/CONTENT_INVENTORY.csv` |
 | **IMP-P0-04** | Document issues register, security findings, and technical debt | **Done** | `2d8a31a` | Security findings (EmailJS) and data quality issues documented in `docs/AUDIT.md` |

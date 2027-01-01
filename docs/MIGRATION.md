@@ -12,7 +12,7 @@
 
 ## 1. Migration Objectives & Principles
 
-1. **Preserve Authentic Data:** Maintain original names, dates, links, credentials, and achievements from the legacy repository (`MSabbirHossen.github.io` commit `db32ec579b7af695ee785ed38f2c23541ae8e2ab`).
+1. **Preserve Authentic Data:** Maintain original names, dates, links, credentials, and achievements from the legacy repository (`sabb1rhossen.github.io` commit `db32ec579b7af695ee785ed38f2c23541ae8e2ab`).
 2. **Never Fabricate Content:** Where data is commented out or missing (e.g., credentials without links or projects without live demos), import with status `draft`.
 3. **Idempotence:** Migration scripts (to run in Phase 6) must be safely repeatable without duplicating records, using unique natural keys (`slug`, `credentialId`, `name`).
 4. **Decouple Data from UI Bundles:** Convert hardcoded React icon components (`SiReact`) into string icon identifiers (`si-react`, `lucide-code`).
@@ -170,7 +170,7 @@
     "AI-powered personalized learning recommendations.",
     "Advanced analytics dashboard with predictive drop-out detection."
   ],
-  "githubUrl": "https://github.com/MSabbirHossen/ETA",
+  "githubUrl": "https://github.com/sabb1rhossen/ETA",
   "liveUrl": "https://eta.example.com/",
   "coverAssetFilename": "eta-dashboard.png"
 }

@@ -3,7 +3,7 @@
 **Status:** Accepted  
 **Date:** 2026-10-13  
 **Deciders:** Product Owner (Md. Sabbir Hossen), Principal Software Architect  
-**Technical Context:** Initial repository audit of `https://github.com/MSabbirHossen/MSabbirHossen.github.io` (commit `db32ec579b7af695ee785ed38f2c23541ae8e2ab`)  
+**Technical Context:** Initial repository audit of `https://github.com/sabb1rhossen/sabb1rhossen.github.io` (commit `db32ec579b7af695ee785ed38f2c23541ae8e2ab`)  
 **Task ID:** IMP-P0-06  
 
 ---
@@ -12,7 +12,7 @@
 
 Before entering Phase 1 foundation development, three architectural decisions require explicit reconciliation between the audited legacy portfolio and the target specifications (`PRD.md`, `TRD.md`, `BACKEND_SCHEMA.md`):
 
-1. **Deployment & Domain Cutover Strategy:** The live portfolio currently operates on GitHub Pages (`https://msabbirhossen.github.io`). The new system is a dynamic full-stack Next.js application requiring server execution, MongoDB, and Firebase Admin.
+1. **Deployment & Domain Cutover Strategy:** The live portfolio currently operates on GitHub Pages (`https://sabb1rhossen.github.io`). The new system is a dynamic full-stack Next.js application requiring server execution, MongoDB, and Firebase Admin.
 2. **Contact Inquiry Pipeline:** The legacy site relied on client-side `@emailjs/browser` with browser-exposed keys. The target requires private server-side processing and database storage.
 3. **Legacy AI Assistant Scope:** The legacy site included a rule/intent-based client chatbot (`useAIChat.js`), whereas the PRD/TRD deferred AI features to V2 (Phase 10).
 4. **Draft vs. Published Content Retention:** Commented-out and placeholder entries exist in the legacy source code.
@@ -23,7 +23,7 @@ Before entering Phase 1 foundation development, three architectural decisions re
 
 ### 2.1 Domain & Deployment Cutover Strategy
 - **Decision:** The new Next.js application will be deployed and verified on Vercel under a dedicated project domain (e.g., `sabbir-3d-portfolio.vercel.app` or custom domain configured by the owner).
-- **Zero Downtime / Non-Destructive:** The existing GitHub Pages repository and live site (`https://msabbirhossen.github.io`) will remain untouched during development.
+- **Zero Downtime / Non-Destructive:** The existing GitHub Pages repository and live site (`https://sabb1rhossen.github.io`) will remain untouched during development.
 - **Production Cutover (Phase 6):** Once Phase 6 acceptance tests and owner verification pass, DNS or CNAME redirect options will be presented to the owner for cutover.
 
 ### 2.2 Contact Service Boundary

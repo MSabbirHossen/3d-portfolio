@@ -6,8 +6,8 @@
 **Status:** Complete (Verified)  
 **Task IDs:** IMP-P0-01, IMP-P0-02  
 **Auditor:** Principal Software Architect & Engineering Agent  
-**Source Repository:** `https://github.com/MSabbirHossen/MSabbirHossen.github.io`  
-**Live Site:** `https://msabbirhossen.github.io/`  
+**Source Repository:** `https://github.com/sabb1rhossen/sabb1rhossen.github.io`  
+**Live Site:** `https://sabb1rhossen.github.io/`  
 **Audited Commit Hash:** `db32ec579b7af695ee785ed38f2c23541ae8e2ab`  
 **Audited Branch:** `main` (also verified branches `dev` and `3d-portfolio` at `df84b15d313fd860971a6a15d795dcc5a44cf753`)  
 
@@ -17,14 +17,14 @@
 
 This document establishes the verified technical baseline of the existing personal portfolio of Md. Sabbir Hossen before any migration or new application development. In accordance with `AGENTS.md` and Phase 0 of `docs/IMPLEMENTATION_PLAN.md`, this audit preserves existing data integrity without fabricating credentials, achievements, or biographical facts.
 
-The legacy application is a client-rendered Single Page Application (SPA) built with React 19, Vite, and Tailwind CSS v4, deployed via GitHub Pages (`https://msabbirhossen.github.io`). Content is stored in static JavaScript files (`src/data/*`).
+The legacy application is a client-rendered Single Page Application (SPA) built with React 19, Vite, and Tailwind CSS v4, deployed via GitHub Pages (`https://sabb1rhossen.github.io`). Content is stored in static JavaScript files (`src/data/*`).
 
 ---
 
 ## 2. Repository & Runtime Environment
 
 ### 2.1 Git Metadata
-- **Origin URL:** `https://github.com/MSabbirHossen/MSabbirHossen.github.io.git`
+- **Origin URL:** `https://github.com/sabb1rhossen/sabb1rhossen.github.io.git`
 - **Default Branch:** `main`
 - **Head Commit:** `db32ec579b7af695ee785ed38f2c23541ae8e2ab`
 - **Author:** `MSabbirHossen <mshossen724@gmail.com>`

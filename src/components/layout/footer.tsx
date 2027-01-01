@@ -19,7 +19,7 @@ export function Footer() {
 
         <div className="flex items-center gap-6 text-xs text-slate-400">
           <Link
-            href="https://github.com/MSabbirHossen"
+            href="https://github.com/sabb1rhossen"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-sky-400 transition"

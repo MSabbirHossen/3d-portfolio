@@ -6,8 +6,8 @@
 **Status:** Implementation baseline; subject to Phase 0 repository audit  
 **Companion:** `3D_Portfolio_Production_PRD.md` (PORTFOLIO-PRD-001 v1.0)  
 **Owner:** Md. Sabbir Hossen  
-**Existing site:** https://msabbirhossen.github.io/  
-**Source to audit:** https://github.com/MSabbirHossen/MSabbirHossen.github.io
+**Existing site:** https://sabb1rhossen.github.io/  
+**Source to audit:** https://github.com/sabb1rhossen/sabb1rhossen.github.io
 
 > **Reading rule:** The PRD defines the *what and why* (features and release priorities). This TRD defines the *how and how to verify it*. Where an implementation detail below conflicts with the PRD's declared product behavior, flag an ADR and resolve it explicitly; do not silently change scope. The existing repository has not been audited in preparing this specification. Names, examples, existing data and compatibility assumptions must be verified before implementation.
 

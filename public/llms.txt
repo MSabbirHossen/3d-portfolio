@@ -19,31 +19,31 @@ Full-stack developer focused on building practical web applications with MERN, A
 ### Exploratory Training Academy (ETA)
 A complete digital education management platform designed for educational institutions operating online, physically, or in a hybrid model. Built with TypeScript, React, Node.js, Express, PostgreSQL, and Docker to provide seamless multi-modal learning workflows, automated attendance, dynamic course scheduling, and secure role-based portals.
 - Tech stack: TypeScript, React 19, Node.js, Express.js, PostgreSQL, Docker, Tailwind CSS, Vite, JWT Auth, RESTful API
-- Links: [Live site](https://eta.example.com/) | [GitHub](https://github.com/MSabbirHossen/ETA) | [Case study](/projects/eta-digital-education-platform)
+- Links: [Live site](https://eta.example.com/) | [GitHub](https://github.com/sabb1rhossen/ETA) | [Case study](/projects/eta-digital-education-platform)
 ### Import Export Hub
 Built a full-stack marketplace for connecting exporters and importers, covering product management, import workflows, and authenticated access. Implemented with React, Node.js/Express, MongoDB Atlas, Firebase, and security middleware to demonstrate MVC architecture, secure API design, and production-focused deployment.
 - Tech stack: MongoDB Atlas, Express.js, React 18, Node.js, Mongoose, Firebase Admin SDK, Vite, React Router, Tailwind CSS, Helmet, Express Rate Limit, Axios
-- Links: [Live site](https://import-export-hub-client.vercel.app/) | [GitHub](https://github.com/MSabbirHossen/export-import-project) | [Case study](/projects/export-import-project)
+- Links: [Live site](https://import-export-hub-client.vercel.app/) | [GitHub](https://github.com/sabb1rhossen/export-import-project) | [Case study](/projects/export-import-project)
 ### Digital Life Lessons
 Built a full-stack learning and discussion platform for sharing practical life lessons with authenticated access, premium payment workflows, and admin moderation. Implemented with React, Node.js/Express, MongoDB, Firebase, and Stripe to demonstrate end-to-end MERN delivery, secure integration, and role-based access.
 - Tech stack: MongoDB, Express.js, React 18, Node.js, Mongoose, Vite, Tailwind CSS v3, Firebase Auth, Firebase Admin SDK, Stripe API, React Router v6, Axios, React Toastify, SweetAlert2, Lottie React
-- Links: [Live site](https://digital-life-lessons-client.vercel.app/) | [GitHub](https://github.com/MSabbirHossen/Digital-Life-Lessons) | [Case study](/projects/digital-life-lessons)
+- Links: [Live site](https://digital-life-lessons-client.vercel.app/) | [GitHub](https://github.com/sabb1rhossen/Digital-Life-Lessons) | [Case study](/projects/digital-life-lessons)
 ### Life OS
 Life OS is a production-ready, single-user personal operating system that combines journaling, finance, habits, fitness, goals, Islamic tracking, study management, and reporting into one unified dashboard.
 - Tech stack: React, Vite, Tailwind CSS, Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, Recharts, Lucide React, Firebase, Vercel
-- Links: [Live site](https://lifeosclient.vercel.app) | [GitHub](https://github.com/MSabbirHossen/Life-OS) | [Case study](/projects/life-os)
+- Links: [Live site](https://lifeosclient.vercel.app) | [GitHub](https://github.com/sabb1rhossen/Life-OS) | [Case study](/projects/life-os)
 ### MovieExplorer — Discover TV Shows & Movies
 A modern, responsive, and feature-rich Movie & TV Show Explorer application built with React 19, Vite, and Tailwind CSS, powered by the TVMaze API. Users can browse thousands of titles, search dynamically, filter by genre and status, sort results, view rich details in a glassmorphic modal, and manage a persistent watchlist.
 - Tech stack: React, Vite, Tailwind CSS, TVMaze API, Context API, localStorage
-- Links: [Live site](https://movieexplorer-pink.vercel.app) | [GitHub](https://github.com/MSabbirHossen/movieExplorer) | [Case study](/projects/movie-explorer)
+- Links: [Live site](https://movieexplorer-pink.vercel.app) | [GitHub](https://github.com/sabb1rhossen/movieExplorer) | [Case study](/projects/movie-explorer)
 ### GameHub - Online Game Library
 Built a modern game library experience for browsing, filtering, and exploring titles with protected routes and authenticated user flows. Implemented with React 19, Firebase, Tailwind CSS v4, DaisyUI, and Framer Motion to demonstrate responsive SPA architecture, state management, and polished UI delivery.
 - Tech stack: Vite 7.2.4, React 19.2.0, Firebase 12.12.1, React Router 7.13.0, React Toastify 11.0.5, React Fast Marquee 1.6.5, React Icons 5.5.0, Tailwind CSS 4.2.4, DaisyUI 5.5.14, Framer Motion 12.0.0, Date-fns 4.1.0
-- Links: [Live site](https://online-game-library.web.app/) | [GitHub](https://github.com/MSabbirHossen/Online-Game-Library) | [Case study](/projects/online-game-library)
+- Links: [Live site](https://online-game-library.web.app/) | [GitHub](https://github.com/sabb1rhossen/Online-Game-Library) | [Case study](/projects/online-game-library)
 ### Personal App Store
 Built a responsive app discovery platform with search, sorting, protected routes, and persistent installation tracking. Implemented with React 19, Vite, Firebase Auth, React Router, Tailwind CSS, and DaisyUI to demonstrate client-side state management and multi-provider authentication workflows.
 - Tech stack: Vite 7.2, React 19.2, Firebase 12.12, React Router 7.12, Tailwind CSS 4.1, DaisyUI 5.5, Recharts 3.6, React Icons 5.5, React Toastify 11.0
-- Links: [Live site](https://personal-app-store-89cac.web.app/) | [GitHub](https://github.com/MSabbirHossen/Personal_App-Store_Authentication) | [Case study](/projects/personal-app-store)
+- Links: [Live site](https://personal-app-store-89cac.web.app/) | [GitHub](https://github.com/sabb1rhossen/Personal_App-Store_Authentication) | [Case study](/projects/personal-app-store)
 
 ## Experience
 
@@ -71,7 +71,7 @@ Built a responsive app discovery platform with search, sorting, protected routes
 
 - Email: mshossen724@gmail.com
 - LinkedIn: [Profile](https://www.linkedin.com/in/sabb1rhossen/)
-- GitHub: [Profile](https://github.com/MSabbirHossen)
+- GitHub: [Profile](https://github.com/sabb1rhossen)
 - Availability: Full-time, Internship, Freelance
 
-Full interactive portfolio: [https://msabbirhossen.github.io/](https://msabbirhossen.github.io/)
+Full interactive portfolio: [https://sabb1rhossen.github.io/](https://sabb1rhossen.github.io/)

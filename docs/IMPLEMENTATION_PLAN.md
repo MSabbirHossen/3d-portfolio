@@ -5,8 +5,8 @@
 **Date:** 2026-10-13  
 **Status:** Proposed execution baseline; Phase 0 repository audit is mandatory  
 **Product owner:** Md. Sabbir Hossen  
-**Reference repository:** `https://github.com/MSabbirHossen/MSabbirHossen.github.io`  
-**Baseline website:** `https://msabbirhossen.github.io/`  
+**Reference repository:** `https://github.com/sabb1rhossen/sabb1rhossen.github.io`  
+**Baseline website:** `https://sabb1rhossen.github.io/`  
 **Delivery approach:** Next.js full-stack; premium minimal UI with selective 3D; content migration; phased MVP → V1.5 → V2.
 
 > **Usage:** Place this document at `docs/IMPLEMENTATION_PLAN.md`. Execute one ticket at a time. The PRD determines *scope*, the TRD determines *technical contracts*, the Backend Schema document refines *data models*, the App Flow document governs *journeys and states*, and the UI/UX Brief governs *presentation*. Disagreements must be recorded and resolved in an architecture decision record (ADR), not silently guessed. This is a plan, not evidence of an implemented system.
@@ -532,7 +532,7 @@ Do not mark a gate complete without evidence.
 
 ```text
 Execute only Phase 0 from docs/IMPLEMENTATION_PLAN.md.
-Audit https://github.com/MSabbirHossen/MSabbirHossen.github.io
+Audit https://github.com/sabb1rhossen/sabb1rhossen.github.io
 (or the checked-out local repository) without rewriting the application.
 Create docs/AUDIT.md, docs/CONTENT_INVENTORY.csv, docs/MIGRATION.md,
 a content-to-schema map, media inventory, risk register, and any necessary ADRs.
