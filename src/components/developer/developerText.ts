@@ -9,6 +9,13 @@ export interface DeveloperText {
   readMore: string;
   showLess: string;
   direct: string;
+  message: string;
+  messageNote: string;
+  placeholder: string;
+  sendVia: string;
+  sendWhatsapp: string;
+  sendEmail: string;
+  subject: string;
   projects: string;
   links: Record<DeveloperLinkId, string>;
 }
@@ -28,6 +35,13 @@ export const TEXT: { en: DeveloperText; [lang: string]: DeveloperText } = {
     readMore: "Read more",
     showLess: "Show less",
     direct: "Contact directly",
+    message: "Send a message",
+    messageNote: "It opens in the app you choose, ready to send.",
+    placeholder: "Write your message",
+    sendVia: "Send with",
+    sendWhatsapp: "Send on WhatsApp",
+    sendEmail: "Send by email",
+    subject: "Message from Portfolio",
     projects: "Projects",
     links: {
       whatsapp: "WhatsApp",
