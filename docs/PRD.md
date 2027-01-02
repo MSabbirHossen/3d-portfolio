@@ -75,6 +75,7 @@ Build a distinctive yet accessible portfolio and single-owner content management
 | `/timeline` | V1.5 | Events | Accessible chronological list with optional 3D embellishment |
 | `/achievements`, `/uses`, `/now`, `/links` | V1.5 | CMS records | Curated supporting content |
 | `/guestbook` | V2 optional | Moderated submissions | Off until spam and moderation controls exist |
+| `/developer` | MVP | Static | Short overview, contact links and live projects; the same page as in the other apps |
 | `/privacy` | MVP | Policy | Transparent analytics, cookies and contact handling |
 | `/sitemap.xml`, `/robots.txt` | MVP | Published pages | Accurate indexable routes; exclude admin/drafts |
 | `/not-found` and error boundaries | MVP | Static | Helpful recovery paths |

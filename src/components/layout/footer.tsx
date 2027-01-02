@@ -13,6 +13,7 @@ const pages = [
   { href: "/certifications", label: "Certificates" },
   { href: "/resume", label: "Résumé" },
   { href: "/contact", label: "Contact" },
+  { href: "/developer", label: "Developer" },
   { href: "/privacy", label: "Privacy" },
 ];
 

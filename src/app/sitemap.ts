@@ -13,6 +13,7 @@ const pages = [
   "/certifications",
   "/resume",
   "/contact",
+  "/developer",
   "/privacy",
 ];
 
