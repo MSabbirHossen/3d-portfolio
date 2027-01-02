@@ -19,6 +19,7 @@ export interface DeveloperText {
   sendEmail: string;
   subject: string;
   projects: string;
+  open: string;
   links: Record<DeveloperLinkId, string>;
 }
 
@@ -47,6 +48,7 @@ export const TEXT: { en: DeveloperText; [lang: string]: DeveloperText } = {
     sendEmail: "Send by email",
     subject: "Message from Portfolio",
     projects: "Projects",
+    open: "Open {app}",
     links: {
       whatsapp: "WhatsApp",
       telegram: "Telegram",
