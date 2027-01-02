@@ -219,6 +219,7 @@ Use compatible **current stable** versions at implementation time rather than un
 | `/certifications/[slug]` | SSR/revalidated | Published credential | Return 404 if archived/unpublished |
 | `/resume` | SSR | Public resume summary/default PDF | HTML alternative to PDF |
 | `/contact` | SSR + client-enhanced form | Site contact config | Server POST to `/api/v1/contact` |
+| `/developer` | SSR/static | `components/developer` | Public and linked in footer |
 | `/privacy` | SSR/static | Policy | Public and linked in footer |
 | `/sitemap.xml`, `/robots.txt` | Generated server-side | Published URLs | No admin/drafts/staging indexing |
 

@@ -15,6 +15,7 @@ const pages = [
   "/certifications/complete-web-development-course",
   "/resume",
   "/contact",
+  "/developer",
   "/privacy",
   "/no-such-page",
 ];
