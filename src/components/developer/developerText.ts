@@ -9,10 +9,11 @@ export interface DeveloperText {
   readMore: string;
   showLess: string;
   direct: string;
-  message: string;
-  messageNote: string;
+  reason: string;
+  reasons: string[];
+  send: string;
+  sendTelegram: string;
   placeholder: string;
-  sendVia: string;
   sendWhatsapp: string;
   sendEmail: string;
   subject: string;
@@ -35,10 +36,11 @@ export const TEXT: { en: DeveloperText; [lang: string]: DeveloperText } = {
     readMore: "Read more",
     showLess: "Show less",
     direct: "Contact directly",
-    message: "Send a message",
-    messageNote: "It opens in the app you choose, ready to send.",
+    reason: "Why are you writing?",
+    reasons: ["I have a question", "I found a problem", "I have an idea", "Let’s work together"],
+    send: "Send",
+    sendTelegram: "Send on Telegram",
     placeholder: "Write your message",
-    sendVia: "Send with",
     sendWhatsapp: "Send on WhatsApp",
     sendEmail: "Send by email",
     subject: "Message from Portfolio",
